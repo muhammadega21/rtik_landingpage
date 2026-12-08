@@ -50,10 +50,11 @@ header.is-scrolled {
 #hero {
   isolation: isolate;
   background: #0b1224;
-  min-height: 100dvh;
+  min-height: 76dvh;
   display: flex;
   align-items: center;
-  padding-top: 74px;
+  padding-top: 86px;
+  padding-bottom: 42px;
 }
 
 #hero .hero-image {
@@ -175,7 +176,7 @@ header.is-scrolled {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 28px 24px;
 }
 
 /* ---------- Scroll to top ---------- */
@@ -249,8 +250,14 @@ header.is-scrolled {
     inset: -4%;
   }
 
+  #hero {
+    min-height: auto;
+    padding-top: 76px;
+    padding-bottom: 32px;
+  }
+
   .hero-content {
-    padding: 36px 20px;
+    padding: 24px 18px;
   }
 
   .scroll-to-top {

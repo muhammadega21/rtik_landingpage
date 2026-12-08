@@ -307,10 +307,10 @@ section:nth-child(even) {
 
 @media screen and (max-width: 768px) {
   section:not(:first-child) {
-    padding: 60px 20px;
+    padding: 54px 18px;
   }
 
   .section-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 }

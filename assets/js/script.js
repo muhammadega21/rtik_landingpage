@@ -35,6 +35,42 @@ function createHeroParticles() {
 
 createHeroParticles();
 
+// Animasi counter angka statistik di Hero
+function animateHeroCounters() {
+  const counters = document.querySelectorAll(".stat-counter");
+  if (!counters.length) return;
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  counters.forEach((el) => {
+    const target = Number(el.dataset.target || 0);
+    const suffix = el.dataset.suffix || "";
+    if (!target || prefersReduced) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1100;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = `${current}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+}
+
+animateHeroCounters();
+
 // Navbar / smooth scroll
 navLinks.forEach((link) => {
   link.addEventListener("click", (e) => {

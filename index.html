@@ -65,30 +65,30 @@
             </div>
         </header>
         <main><!-- Start Hero -->
-            <section id="hero" class="relative min-h-[100dvh] overflow-hidden">
+            <section id="hero" class="relative overflow-hidden">
                 <div class="hero-bg absolute inset-0"></div>
                 <div class="hero-grid-overlay" aria-hidden="true"></div>
                 <img loading="eager" src="./assets/img/hero-bg.webp"
                     alt="hero-bg" class="hero-image h-full w-full object-cover">
                 <div class="hero-particles" aria-hidden="true"></div>
-                <div class="hero-content text-white"
-                    data-aos="fade-up" data-aos-duration="900">
-                    <div class="max-w-3xl">
+                <div class="hero-content text-white">
+                    <div class="hero-inner" data-aos="fade-up" data-aos-duration="850">
                         <div class="hero-eyebrow">
                             <span class="hero-pulse-dot" aria-hidden="true"></span>
                             <span>Komisariat Universitas Metamedia • Periode 2025/2026</span>
                         </div>
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                        <h1 class="hero-title">
                             Relawan TIK Komisariat<br>
                             <span class="hero-highlight">Universitas Metamedia</span>
                         </h1>
-                        <p class="mt-4 text-lg sm:text-xl font-medium text-sky-100/95">
-                            “Salam Relawan, Salam Teknologi”
-                        </p>
-                        <p class="mt-3 text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">
+                        <div class="hero-tagline">
+                            <i class="fa-solid fa-bolt text-sky-300 text-xs"></i>
+                            <span>“Salam Relawan, Salam Teknologi”</span>
+                        </div>
+                        <p class="mt-4 text-sm sm:text-base text-slate-200/95 max-w-xl leading-relaxed">
                             Wadah kolaborasi mahasiswa di bidang teknologi informasi dan komunikasi untuk mendorong literasi digital, pengembangan kompetensi, serta pengabdian nyata bagi masyarakat.
                         </p>
-                        <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <div class="hero-actions">
                             <a href="./daftar.html" class="hero-btn-primary">
                                 <span>Daftar Sekarang</span>
                                 <i class="fa-solid fa-arrow-right"></i>
@@ -98,28 +98,80 @@
                                 <span>Jelajahi Profil</span>
                             </a>
                         </div>
-                    </div>
-
-                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="150">
-                        <div class="hero-stat-item">
-                            <div class="hero-stat-value">12+ Tahun</div>
-                            <div class="hero-stat-label">Mengabdi &amp; Berinovasi</div>
-                        </div>
-                        <div class="hero-stat-item">
-                            <div class="hero-stat-value">5 Divisi</div>
-                            <div class="hero-stat-label">Struktur Aktif &amp; Solid</div>
-                        </div>
-                        <div class="hero-stat-item">
-                            <div class="hero-stat-value">14 Pengurus</div>
-                            <div class="hero-stat-label">Inti &amp; Anggota Divisi</div>
-                        </div>
-                        <div class="hero-stat-item">
-                            <div class="hero-stat-value">Terbuka</div>
-                            <div class="hero-stat-label">Untuk Semua Jurusan</div>
+                        <div class="hero-trust-row">
+                            <span class="hero-trust-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Terbuka untuk Semua Jurusan</span>
+                            </span>
+                            <span class="hero-trust-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Pelatihan Softskill &amp; TIK</span>
+                            </span>
                         </div>
                     </div>
                 </div>
-            </section><!-- End Hero --><!-- Start About -->
+            </section><!-- End Hero -->
+
+            <!-- Impact Stats Strip -->
+            <div class="impact-band" data-aos="fade-up" data-aos-delay="100">
+                <div class="impact-shell">
+                    <div class="impact-grid">
+                        <div class="impact-card is-featured">
+                            <span class="impact-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <div>
+                                <div class="impact-value">
+                                    <span class="stat-counter" data-target="250" data-suffix="+">250+</span> Anggota
+                                </div>
+                                <div class="impact-name">Total Kader 12 Tahun</div>
+                                <div class="impact-label">Kurang lebih 250 anggota &amp; alumni selama 12 tahun mengabdi</div>
+                            </div>
+                        </div>
+
+                        <div class="impact-card">
+                            <span class="impact-icon">
+                                <i class="fa-solid fa-award"></i>
+                            </span>
+                            <div>
+                                <div class="impact-value">
+                                    <span class="stat-counter" data-target="12" data-suffix="+">12+</span> Tahun
+                                </div>
+                                <div class="impact-name">Konsisten Mengabdi</div>
+                                <div class="impact-label">Mengedukasi &amp; berinovasi di bidang TIK</div>
+                            </div>
+                        </div>
+
+                        <div class="impact-card">
+                            <span class="impact-icon">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </span>
+                            <div>
+                                <div class="impact-value">
+                                    <span class="stat-counter" data-target="5" data-suffix="">5</span> Divisi
+                                </div>
+                                <div class="impact-name">Struktur Aktif</div>
+                                <div class="impact-label">Internal, Humas, Litbang, TOT, dan Infokom</div>
+                            </div>
+                        </div>
+
+                        <div class="impact-card">
+                            <span class="impact-icon">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </span>
+                            <div>
+                                <div class="impact-value">
+                                    <span class="stat-counter" data-target="14" data-suffix="">14</span> Pengurus
+                                </div>
+                                <div class="impact-name">Periode 2025/2026</div>
+                                <div class="impact-label">Kepengurusan inti &amp; anggota divisi aktif</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start About -->
             <section id="about">
                 <div class="section-header" data-aos="fade-up">
                     <span class="section-badge">

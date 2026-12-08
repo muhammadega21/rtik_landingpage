@@ -158,42 +158,43 @@
 
 @media (max-width: 680px) {
   .dkr .card {
-    grid-template-columns: 82px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
     padding: 14px;
   }
 
   .dkr .card-list {
-    padding-left: 68px;
+    padding-left: 52px;
   }
 
   .dkr .card-list::before {
-    left: 48px;
+    left: 34px;
   }
 
   .dkr .card::before {
-    left: -27px;
-    width: 12px;
-    height: 12px;
+    left: -24px;
+    width: 11px;
+    height: 11px;
   }
 
   .dkr .card::after {
-    right: calc(100% + 28px);
-    font-size: 10.5px;
-    padding: 2px 7px;
+    right: calc(100% + 22px);
+    font-size: 10px;
+    padding: 2px 6px;
   }
 
   .dkr .card .card-head {
-    width: 82px;
-    height: 104px;
+    width: 76px;
+    height: 98px;
     border-radius: 10px;
   }
 
   .dkr .card .card-body h3 {
-    font-size: 16px;
+    font-size: 15.5px;
   }
 
   .dkr .card .card-body p {
-    font-size: 12.5px;
+    font-size: 12px;
+    padding: 6px 10px;
   }
 }
