@@ -45,18 +45,32 @@ document.querySelectorAll("#gallery-mobile-menu a").forEach((link) => {
   link.addEventListener("click", closeMobileMenu);
 });
 
-// Lightbox
+// Lightbox with Prev/Next navigation
 const lightbox = document.getElementById("gallery-lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxCounter = document.getElementById("lightbox-counter");
 const lightboxClose = document.getElementById("lightbox-close");
+const lightboxPrev = document.getElementById("lightbox-prev");
+const lightboxNext = document.getElementById("lightbox-next");
+const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
 
-function openLightbox(image, title) {
-  if (!lightbox || !lightboxImage) return;
+let currentIndex = 0;
+
+function showLightboxAt(index) {
+  if (!lightbox || !lightboxImage || !galleryItems.length) return;
+
+  currentIndex = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[currentIndex];
+  const image = item.dataset.image || "";
+  const title = item.dataset.title || "Preview gambar";
 
   lightboxImage.src = image;
-  lightboxImage.alt = title || "Preview gambar";
-  lightboxTitle.textContent = title || "";
+  lightboxImage.alt = title;
+  if (lightboxTitle) lightboxTitle.textContent = title;
+  if (lightboxCounter) {
+    lightboxCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+  }
   lightbox.classList.add("show");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
@@ -70,13 +84,21 @@ function closeLightbox() {
   document.body.classList.remove("lightbox-open");
 }
 
-document.querySelectorAll(".gallery-item").forEach((item) => {
+galleryItems.forEach((item, index) => {
   item.addEventListener("click", () => {
-    openLightbox(item.dataset.image, item.dataset.title);
+    showLightboxAt(index);
   });
 });
 
 lightboxClose?.addEventListener("click", closeLightbox);
+lightboxPrev?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  showLightboxAt(currentIndex - 1);
+});
+lightboxNext?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  showLightboxAt(currentIndex + 1);
+});
 
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) {
@@ -85,7 +107,13 @@ lightbox?.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (!lightbox?.classList.contains("show")) return;
+
   if (event.key === "Escape") {
     closeLightbox();
+  } else if (event.key === "ArrowLeft") {
+    showLightboxAt(currentIndex - 1);
+  } else if (event.key === "ArrowRight") {
+    showLightboxAt(currentIndex + 1);
   }
 });

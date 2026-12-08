@@ -17,26 +17,60 @@
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
 
-    <body>
+    <body class="reg-page">
         <!-- Header -->
-        <header data-aos="fade-down" data-aos-duration="1000">
+        <header data-aos="fade-down" data-aos-duration="800">
             <nav
-                class="h-full flex justify-between items-center px-10 md:px-[100px]">
-                <a href="#">
+                class="h-full max-w-[1280px] mx-auto flex justify-between items-center px-6 md:px-12">
+                <a href="./index.html" class="brand-link">
                     <img src="./assets/img/logo/rtik2.png" alt="logo rtik"
-                        width="45">
+                        width="42" height="42">
+                    <div class="brand-text">
+                        <span class="brand-name">Relawan TIK</span>
+                        <span class="brand-sub">Universitas Metamedia</span>
+                    </div>
                 </a>
+                <div class="nav-link nav-desktop hidden lg:flex gap-1">
+                    <a href="./index.html#about">Tentang</a>
+                    <a href="./index.html#divisi">Divisi</a>
+                    <a href="./index.html#anggota">Pengurus</a>
+                    <a href="./index.html#kegiatan">Kegiatan</a>
+                    <a href="./gallery.html">Galeri</a>
+                    <a href="./index.html#faq">FAQ</a>
+                    <a href="./index.html" class="nav-cta ml-2">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Beranda</span>
+                    </a>
+                </div>
+                <div class="flex lg:hidden">
+                    <a href="./index.html" class="nav-cta text-xs">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Beranda</span>
+                    </a>
+                </div>
             </nav>
         </header>
 
         <!-- Main Content -->
         <main>
+            <div class="reg-hero-banner">
+                <div class="reg-hero-inner" data-aos="fade-up">
+                    <span class="reg-hero-badge">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Open Recruitment</span>
+                    </span>
+                    <h1>Gabung Relawan TIK</h1>
+                    <p>
+                        Jadilah bagian dari generasi muda penggerak literasi digital, teknologi, dan pengabdian masyarakat di Universitas Metamedia.
+                    </p>
+                </div>
+            </div>
+
             <!-- Registration Section -->
             <section class="reg-section">
                 <div class="reg-form-container" data-aos="fade-up">
-                    <h2>Bergabunglah dengan Kami</h2>
-                    <p>Isi form di bawah untuk mendaftar menjadi anggota Relawan
-                        TIK</p>
+                    <h2>Formulir Pendaftaran Anggota</h2>
+                    <p>Lengkapi data diri di bawah ini dengan benar untuk proses pendataan calon anggota.</p>
 
                     <div class="success-message" id="successMsg">
                         <i class="fas fa-check-circle"></i>
@@ -50,12 +84,17 @@
                     </div>
 
                     <form id="daftarForm">
+                        <div class="reg-section-label">
+                            <i class="fa-regular fa-id-card"></i>
+                            <span>Identitas Mahasiswa</span>
+                        </div>
+
                         <div class="form-group">
                             <label for="nim">NIM <span
                                     style="color:#ef4444">*</span></label>
                             <div class="form-description">Nomor Identitas
                                 Mahasiswa Anda</div>
-                            <input type="text" id="nim" name="nim" required>
+                            <input type="text" id="nim" name="nim" placeholder="Masukkan NIM Anda" required>
                         </div>
 
                         <div class="form-group">
@@ -63,54 +102,14 @@
                                     style="color:#ef4444">*</span></label>
                             <div class="form-description">Sesuai dengan
                                 identitas resmi</div>
-                            <input type="text" id="nama" name="nama" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email <span
-                                    style="color:#ef4444">*</span></label>
-                            <div class="form-description">Email aktif Anda untuk
-                                komunikasi</div>
-                            <input type="email" id="email" name="email"
-                                required>
-                            <div class="email-feedback"></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="wa">WhatsApp <span
-                                    style="color:#ef4444">*</span></label>
-                            <div class="form-description">Nomor WA aktif
-                                (dimulai dengan 62)</div>
-                            <input type="text" id="wa" name="wa"
-                                placeholder="Contoh: 6281234567890" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="prodiSelect">Program Studi <span
-                                    style="color:#ef4444">*</span></label>
-                            <div class="form-description">Jurusan/Program Studi
-                                Anda</div>
-                            <select id="prodiSelect" name="prodi" required>
-                                <option value="" disabled selected>-- Pilih Program Studi --</option>
-                                <option value="Sistem Informasi">Sistem Informasi</option>
-                                <option value="Informatika">Informatika</option>
-                                <option value="Manajemen Ritel">Manajemen Ritel</option>
-                                <option value="Bisnis Digital">Bisnis Digital</option>
-                                <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
-                                <option value="Pendidikan Teknologi Informasi">Pendidikan Teknologi Informasi</option>
-                                <option value="Lainnya">Mahasiswa Luar Kampus (Ketik Sendiri)</option>
-                            </select>
-                            <div id="prodiLainnyaContainer" style="display: none; margin-top: 8px;">
-                                <input type="text" id="prodiLainnya" placeholder="Tuliskan Program Studi & Nama Kampus Anda">
-                            </div>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
                         </div>
 
                         <div class="form-group">
                             <label for="tempat_lahir">Tempat Lahir <span
                                     style="color:#ef4444">*</span></label>
-                            <div class="form-description">Kota atau Kabupaten kelahiran Anda
-</div>
-                            <input type="text" id="tempat_lahir" placeholder="Contoh: Jakarta" required>
+                            <div class="form-description">Kota atau Kabupaten kelahiran Anda</div>
+                            <input type="text" id="tempat_lahir" placeholder="Contoh: Padang" required>
                         </div>
 
                         <div class="form-group">
@@ -135,34 +134,85 @@
                                     style="color:#ef4444">*</span></label>
                             <div class="form-description">Kota atau Kabupaten
                                 asal Anda</div>
-                            <input type="text" id="asal" name="asal" required>
+                            <input type="text" id="asal" name="asal" placeholder="Contoh: Kota Padang" required>
+                        </div>
+
+                        <div class="reg-section-label">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Akademik &amp; Kontak</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodiSelect">Program Studi <span
+                                    style="color:#ef4444">*</span></label>
+                            <div class="form-description">Jurusan/Program Studi
+                                Anda</div>
+                            <select id="prodiSelect" name="prodi" required>
+                                <option value="" disabled selected>-- Pilih Program Studi --</option>
+                                <option value="Sistem Informasi">Sistem Informasi</option>
+                                <option value="Informatika">Informatika</option>
+                                <option value="Manajemen Ritel">Manajemen Ritel</option>
+                                <option value="Bisnis Digital">Bisnis Digital</option>
+                                <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+                                <option value="Pendidikan Teknologi Informasi">Pendidikan Teknologi Informasi</option>
+                                <option value="Lainnya">Mahasiswa Luar Kampus (Ketik Sendiri)</option>
+                            </select>
+                            <div id="prodiLainnyaContainer" style="display: none; margin-top: 8px;">
+                                <input type="text" id="prodiLainnya" placeholder="Tuliskan Program Studi & Nama Kampus Anda">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email <span
+                                    style="color:#ef4444">*</span></label>
+                            <div class="form-description">Email aktif Anda untuk
+                                komunikasi</div>
+                            <input type="email" id="email" name="email"
+                                placeholder="nama@email.com" required>
+                            <div class="email-feedback"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wa">WhatsApp <span
+                                    style="color:#ef4444">*</span></label>
+                            <div class="form-description">Nomor WA aktif
+                                (dimulai dengan 62)</div>
+                            <input type="text" id="wa" name="wa"
+                                placeholder="Contoh: 6281234567890" required>
+                        </div>
+
+                        <div class="reg-section-label">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Minat &amp; Media Sosial</span>
                         </div>
 
                         <div class="form-group">
                             <label for="hobi">Hobi</label>
                             <div class="form-description">Hobi atau minat Anda
                                 (pisahkan dengan koma)</div>
-                            <input type="text" id="hobi" name="hobi">
+                            <input type="text" id="hobi" name="hobi" placeholder="Contoh: Desain grafis, coding, public speaking">
                         </div>
 
                         <div class="form-group">
                             <label for="media">Media Sosial
-                                (Instagram/Linkedin)</label>
+                                (Instagram/LinkedIn)</label>
                             <div class="form-description">Akun media sosial
                                 untuk follow-up</div>
                             <input type="text" id="media" name="media"
-                                placeholder="Contoh: @rifaldo.dev atau instagram.com/rifaldo.dev">
+                                placeholder="Contoh: @username atau instagram.com/username">
                         </div>
 
-                        <button type="submit">
-                            <i class="fas fa-paper-plane"></i>
-                            Kirim Pendaftaran
-                        </button>
+                        <div class="reg-actions">
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Kirim Pendaftaran</span>
+                            </button>
 
-                        <a href="./index.html"
-                            class="bg-white border border-[var(--primary-color)] text-[var(--primary-color)] py-3 px-4 rounded-lg text-center">
-                            Kembali ke Beranda
-                        </a>
+                            <a href="./index.html" class="reg-back-btn">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                                <span>Kembali ke Beranda</span>
+                            </a>
+                        </div>
                     </form>
                 </div>
             </section>
@@ -171,39 +221,58 @@
                 <div class="footer-container">
                     <!-- Kiri -->
                     <div class="footer-left">
-                        <img src="./assets/img/logo/rtik2.png" alt="Logo RTIK"
-                            class="footer-logo">
+                        <div class="footer-brand">
+                            <img loading="lazy"
+                                src="./assets/img/logo/rtik2.png" alt="Logo RTIK"
+                                class="footer-logo">
+                            <div>
+                                <div class="footer-title">Relawan TIK</div>
+                                <div class="footer-sub">Komisariat Universitas Metamedia</div>
+                            </div>
+                        </div>
+                        <p class="footer-desc">
+                            Mendorong literasi digital, penguatan kompetensi TIK, dan pengabdian masyarakat bersama mahasiswa Universitas Metamedia.
+                        </p>
                     </div>
 
                     <!-- Tengah -->
                     <div class="footer-center">
                         <h4>Navigasi</h4>
-                        <ul class="footer-links">
-                            <li><a href="#hero">Beranda</a></li>
-                            <li><a href="#about">Tentang</a></li>
-                            <li><a href="#divisi">Divisi</a></li>
-                            <li><a href="#contact">Kontak</a></li>
-                        </ul>
+                        <div class="flex gap-x-12">
+                            <ul class="footer-links">
+                                <li><a href="./index.html#hero">Beranda</a></li>
+                                <li><a href="./index.html#about">Tentang</a></li>
+                                <li><a href="./index.html#divisi">Divisi</a></li>
+                                <li><a href="./index.html#contact">Kontak</a></li>
+                            </ul>
+                            <ul class="footer-links">
+                                <li><a href="./index.html#anggota">Pengurus</a></li>
+                                <li><a href="./index.html#kegiatan">Kegiatan</a></li>
+                                <li><a href="./gallery.html">Galeri</a></li>
+                                <li><a href="./daftar.html">Pendaftaran</a></li>
+                            </ul>
+                        </div>
                     </div>
 
                     <!-- Kanan -->
                     <div class="footer-right">
                         <h4>Ikuti Kami</h4>
                         <div class="footer-socials">
-                            <a href="#"><i class="fab fa-tiktok"></i></a>
-                            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            <a href="mailto:rtikkomsatmetamedia@gmail.com" aria-label="Email"><i
+                                    class="fa-solid fa-envelope"></i></a>
+                            <a href="https://wa.me/6282285022787" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                    class="fab fa-whatsapp"></i></a>
                             <a href="https://www.instagram.com/rtikkomsat_metamedia"
-                                target="_blank"><i
+                                target="_blank" rel="noopener" aria-label="Instagram"><i
                                     class="fab fa-instagram"></i></a>
                             <a href="https://youtube.com/@relawantikstmikindonesiapa864"
-                                target="_blank"><i
+                                target="_blank" rel="noopener" aria-label="YouTube"><i
                                     class="fab fa-youtube"></i></a>
                         </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p>&copy; 2025 Relawan TIK Komisariat Universitas Metamedia.
-                    </p>
+                    <p>&copy; 2025–2026 Relawan TIK Komisariat Universitas Metamedia. Salam Relawan, Salam Teknologi.</p>
                 </div>
             </footer>
         </main>
@@ -211,7 +280,7 @@
         <!-- Scripts -->
         <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
         <script src="./assets/js/daftar.js"></script>
-        <script>AOS.init();</script>
+        <script>AOS.init({ once: true, duration: 700 });</script>
     </body>
 
 </html>

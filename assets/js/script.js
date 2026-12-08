@@ -17,14 +17,14 @@ function createHeroParticles() {
   const container = hero.querySelector(".hero-particles");
   if (!container || container.children.length) return;
 
-  const particleCount = window.innerWidth < 768 ? 18 : 30;
+  const particleCount = window.innerWidth < 768 ? 18 : 32;
 
   for (let i = 0; i < particleCount; i += 1) {
     const particle = document.createElement("span");
     particle.className = "hero-particle";
     particle.style.setProperty("--x", `${Math.random() * 100}%`);
     particle.style.setProperty("--y", `${Math.random() * 100}%`);
-    particle.style.setProperty("--size", `${Math.random() * 2.8 + 1}px`);
+    particle.style.setProperty("--size", `${Math.random() * 2.8 + 1.2}px`);
     particle.style.setProperty("--duration", `${Math.random() * 10 + 12}s`);
     particle.style.setProperty("--delay", `${Math.random() * -12}s`);
     particle.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 80}px`);
@@ -40,7 +40,6 @@ navLinks.forEach((link) => {
   link.addEventListener("click", (e) => {
     const targetId = link.getAttribute("href");
 
-    // Hanya proses link anchor dalam halaman yang sama
     if (!targetId || !targetId.startsWith("#")) {
       return;
     }
@@ -64,7 +63,7 @@ navLinks.forEach((link) => {
       }, 300);
     }
 
-    const headerOffset = header?.offsetHeight || 70;
+    const headerOffset = header?.offsetHeight || 74;
 
     window.scrollTo({
       top: targetElement.offsetTop - headerOffset,
@@ -188,29 +187,57 @@ document.querySelectorAll(".read-more").forEach((button) => {
   });
 });
 
+// Filter Anggota Divisi
+const filterTabs = document.querySelectorAll(".anggota-filters .filter-tab");
+const divisiMemberCards = document.querySelectorAll("#anggota-divisi-list .card");
+
+filterTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const filter = tab.dataset.filter;
+
+    filterTabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    divisiMemberCards.forEach((card) => {
+      const match = filter === "all" || card.dataset.divisi === filter;
+      card.classList.toggle("is-hidden", !match);
+    });
+
+    if (typeof AOS !== "undefined") {
+      AOS.refresh();
+    }
+  });
+});
+
 // Kegiatan Section
 const initialCardsToShow = 3;
 let cardsVisible = initialCardsToShow;
 
 kegiatanCards.forEach((card, index) => {
-  card.style.display = index < cardsVisible ? "block" : "none";
+  card.style.display = index < cardsVisible ? "flex" : "none";
 });
 
 let isSeeMore = true;
 
 seeMoreBtn?.addEventListener("click", () => {
   if (isSeeMore) {
-    cardsVisible = 9;
-    seeMoreBtn.textContent = "Show Less";
+    cardsVisible = kegiatanCards.length;
+    seeMoreBtn.innerHTML =
+      '<span>Tampilkan Lebih Sedikit</span><i class="fa-solid fa-chevron-up text-xs"></i>';
   } else {
-    cardsVisible = 3;
-    seeMoreBtn.textContent = "Show More";
+    cardsVisible = initialCardsToShow;
+    seeMoreBtn.innerHTML =
+      '<span>Tampilkan Semua Kegiatan</span><i class="fa-solid fa-chevron-down text-xs"></i>';
   }
   isSeeMore = !isSeeMore;
 
   kegiatanCards.forEach((card, index) => {
-    card.style.display = index < cardsVisible ? "block" : "none";
+    card.style.display = index < cardsVisible ? "flex" : "none";
   });
+
+  if (typeof AOS !== "undefined") {
+    AOS.refresh();
+  }
 });
 
 // FAQ
@@ -237,11 +264,15 @@ const contactForm = document.getElementById("contact-form");
 contactForm?.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const name = document.getElementById("name")?.value || "";
-  const message = document.getElementById("message")?.value || "";
+  const name = encodeURIComponent(
+    document.getElementById("name")?.value.trim() || "",
+  );
+  const message = encodeURIComponent(
+    document.getElementById("message")?.value.trim() || "",
+  );
   const whatsappNumber = "6282285022787";
 
-  const text = `*Nama:* ${name}%0A` + `*Pesan:* ${message}`;
+  const text = `*Nama:*%20${name}%0A*Pesan:*%20${message}`;
   const url = `https://wa.me/${whatsappNumber}?text=${text}`;
 
   window.open(url, "_blank");

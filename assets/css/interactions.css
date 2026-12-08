@@ -6,7 +6,6 @@
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Smooth scroll is handled natively by the page's links and JS. */
 html {
   scroll-behavior: smooth;
 }
@@ -21,9 +20,7 @@ header {
 
 header.is-scrolled {
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
 }
 
 /* Progress bar sits directly at the bottom edge of the navbar. */
@@ -44,15 +41,19 @@ header.is-scrolled {
   width: 0;
   height: 100%;
   border-radius: 0 999px 999px 0;
-  background: linear-gradient(90deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
   transition: width 0.08s linear;
 }
 
 /* ---------- Hero ---------- */
 #hero {
   isolation: isolate;
-  background: #0f172a;
+  background: #0b1224;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: 74px;
 }
 
 #hero .hero-image {
@@ -67,22 +68,22 @@ header.is-scrolled {
   transform-origin: center center;
   animation: heroSlowZoom 22s var(--motion-ease) infinite alternate;
   will-change: transform;
-  filter: saturate(1.04) contrast(1.02);
+  filter: saturate(1.06) contrast(1.04);
 }
 
 #hero .hero-bg {
   z-index: 1;
-  opacity: 0.76;
+  opacity: 0.9;
   background:
     radial-gradient(
-      circle at 20% 25%,
-      rgba(96, 165, 250, 0.24),
-      transparent 28%
+      circle at 18% 22%,
+      rgba(56, 189, 248, 0.28),
+      transparent 32%
     ),
     radial-gradient(
-      circle at 78% 72%,
-      rgba(30, 64, 175, 0.22),
-      transparent 30%
+      circle at 82% 72%,
+      rgba(37, 99, 235, 0.28),
+      transparent 34%
     ),
     var(--linear-color);
   background-size:
@@ -101,9 +102,9 @@ header.is-scrolled {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(15, 23, 42, 0.03) 0%,
-    rgba(15, 23, 42, 0.05) 45%,
-    rgba(15, 23, 42, 0.24) 100%
+    rgba(11, 18, 36, 0.16) 0%,
+    rgba(11, 18, 36, 0.1) 50%,
+    rgba(11, 18, 36, 0.52) 100%
   );
 }
 
@@ -122,9 +123,9 @@ header.is-scrolled {
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: rgba(219, 234, 254, 0.42);
-  opacity: 0.28;
-  box-shadow: 0 0 10px rgba(147, 197, 253, 0.18);
+  background: rgba(219, 234, 254, 0.5);
+  opacity: 0.32;
+  box-shadow: 0 0 12px rgba(147, 197, 253, 0.25);
   animation: particleFloat var(--duration) ease-in-out var(--delay) infinite
     alternate;
   will-change: transform, opacity;
@@ -160,17 +161,21 @@ header.is-scrolled {
     opacity: 0.14;
   }
   50% {
-    opacity: 0.32;
+    opacity: 0.36;
   }
   100% {
-    transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(1.12);
+    transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(1.14);
     opacity: 0.08;
   }
 }
 
-/* Make hero content sit above the visual layers. */
-#hero > div:not(.hero-bg):not(.hero-particles) {
+.hero-content {
+  position: relative;
   z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
 }
 
 /* ---------- Scroll to top ---------- */
@@ -179,16 +184,16 @@ header.is-scrolled {
   right: 28px;
   bottom: 28px;
   z-index: 120;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   color: #fff;
-  background: rgba(37, 99, 235, 0.88);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   cursor: pointer;
@@ -199,7 +204,6 @@ header.is-scrolled {
     opacity 0.3s ease,
     visibility 0.3s ease,
     transform 0.3s var(--motion-ease),
-    background-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
@@ -210,9 +214,8 @@ header.is-scrolled {
 }
 
 .scroll-to-top:hover {
-  background: #1d4ed8;
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.28);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.45);
 }
 
 .scroll-to-top:active {
@@ -221,24 +224,6 @@ header.is-scrolled {
 
 .scroll-to-top i {
   font-size: 16px;
-}
-
-/* ---------- Subtle card motion ---------- */
-.anggota .card,
-#divisi .card,
-.kegiatan .card,
-.contact-card,
-.faq-item {
-  transition:
-    transform 0.35s var(--motion-ease),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.anggota .card:hover,
-#divisi .card:hover,
-.kegiatan .card:hover {
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
 }
 
 /* ---------- Accessibility ---------- */
@@ -262,6 +247,10 @@ header.is-scrolled {
     width: 108%;
     height: 108%;
     inset: -4%;
+  }
+
+  .hero-content {
+    padding: 36px 20px;
   }
 
   .scroll-to-top {

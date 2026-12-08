@@ -1,50 +1,146 @@
-.reg-form-container {
-  background: white;
-  border-radius: 12px;
-  padding: 40px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  max-width: 600px;
+.reg-page {
+  background:
+    radial-gradient(
+      circle at 12% 16%,
+      rgba(37, 99, 235, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 86% 78%,
+      rgba(6, 182, 212, 0.08),
+      transparent 34%
+    ),
+    #f8fafc;
+}
+
+.reg-hero-banner {
+  margin-top: 74px;
+  background: linear-gradient(135deg, #0b1224 0%, #1e3a8a 65%, #0284c7 100%);
+  color: #ffffff;
+  padding: 56px 24px 86px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.reg-hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.reg-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
   margin: 0 auto;
-  margin-top: 3rem;
+}
+
+.reg-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.reg-hero-inner h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.reg-hero-inner p {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.reg-section {
+  min-height: auto;
+  padding: 0 24px 84px !important;
+  margin-top: -52px;
+  position: relative;
+  z-index: 3;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+.reg-form-container {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 54px -16px rgba(15, 23, 42, 0.14);
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 .reg-form-container h2 {
-  font-size: 28px;
-  font-weight: bold;
-  color: #1f2937;
-  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
   text-align: center;
 }
 
-.reg-form-container p {
+.reg-form-container > p {
   text-align: center;
-  color: #6b7280;
-  margin-bottom: 30px;
+  color: #64748b;
+  margin-bottom: 28px;
   font-size: 14px;
+}
+
+.reg-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  margin-top: 6px;
 }
 
 #daftarForm {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 #daftarForm .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 #daftarForm label {
   font-size: 14px;
   font-weight: 600;
-  color: #374151;
+  color: #1e293b;
 }
 
 #daftarForm .form-description {
-  font-size: 12px;
-  color: #9ca3af;
-  margin-top: 2px;
+  font-size: 12.5px;
+  color: #64748b;
   font-weight: 400;
 }
 
@@ -53,11 +149,12 @@
   width: 100%;
   padding: 12px 14px;
   font-size: 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background: #fff;
-  font-family: "Poppins", sans-serif;
-  transition: all 0.3s ease;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 #daftarForm select {
@@ -67,8 +164,9 @@
 #daftarForm input:focus,
 #daftarForm select:focus {
   outline: none;
+  background: #ffffff;
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
 .dob-group {
@@ -77,34 +175,35 @@
   gap: 10px;
 }
 
-@media screen and (max-width: 480px) {
-  .dob-group {
-    gap: 6px;
-  }
-  .dob-group select {
-    padding: 12px 6px;
-    font-size: 13px;
-  }
+.reg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 #daftarForm button {
   width: 100%;
-  background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: white;
   border: none;
   padding: 14px 20px;
   font-size: 15px;
-  font-weight: 600;
-  border-radius: 8px;
+  font-weight: 700;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 10px;
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 #daftarForm button:hover {
-  background: linear-gradient(90deg, #1e40af 0%, #1e3a8a 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 16px 30px -6px rgba(37, 99, 235, 0.52);
+  filter: brightness(1.06);
 }
 
 #daftarForm button:active {
@@ -114,6 +213,27 @@
 #daftarForm button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+.reg-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.05);
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.reg-back-btn:hover {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.45);
 }
 
 .btn-loader {
@@ -133,18 +253,13 @@
   }
 }
 
-.reg-section {
-  min-height: auto;
-  padding: 60px 100px !important;
-}
-
 .success-message {
   display: none;
   background: #d1fae5;
   border: 1px solid #6ee7b7;
   color: #065f46;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 20px;
   text-align: center;
 }
@@ -155,7 +270,7 @@
   border: 1px solid #fca5a5;
   color: #991b1b;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 20px;
   text-align: center;
 }
@@ -166,39 +281,55 @@
 
 #email.email-valid {
   border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
 }
 
 #email.email-invalid {
   border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
 }
 
 .email-feedback {
   font-size: 12px;
-  margin-top: 4px;
+  margin-top: 2px;
   min-height: 16px;
 }
 
 .email-valid-text {
   color: #10b981;
+  font-weight: 600;
 }
 
 .email-invalid-text {
   color: #ef4444;
+  font-weight: 600;
 }
 
 @media screen and (max-width: 768px) {
+  .reg-hero-banner {
+    padding: 40px 20px 72px;
+  }
+
   .reg-form-container {
-    padding: 30px 20px;
+    padding: 26px 20px;
+    border-radius: 18px;
   }
 
   .reg-section {
-    padding: 40px 20px !important;
-    min-height: auto;
+    padding: 0 14px 56px !important;
   }
 
   .reg-form-container h2 {
-    font-size: 24px;
+    font-size: 22px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .dob-group {
+    gap: 6px;
+  }
+  .dob-group select {
+    padding: 12px 6px;
+    font-size: 13px;
   }
 }

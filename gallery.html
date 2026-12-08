@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Gallery | Relawan TIK Komisariat Universitas Metamedia</title>
+        <title>Galeri | Relawan TIK Komisariat Universitas Metamedia</title>
 
         <link rel="stylesheet" href="./assets/css/main.css">
         <link rel="stylesheet" href="./assets/css/gallery.css">
@@ -21,59 +21,76 @@
     <body class="gallery-page">
         <header data-aos="fade-down" data-aos-duration="800">
             <nav
-                class="h-full flex justify-between items-center px-10 md:px-[100px]">
-                <a href="./index.html" aria-label="Beranda">
+                class="h-full max-w-[1280px] mx-auto flex justify-between items-center px-6 md:px-12">
+                <a href="./index.html" class="brand-link" aria-label="Beranda">
                     <img src="./assets/img/logo/rtik2.png"
-                        alt="Logo Relawan TIK" width="45">
+                        alt="Logo Relawan TIK" width="42" height="42">
+                    <div class="brand-text">
+                        <span class="brand-name">Relawan TIK</span>
+                        <span class="brand-sub">Universitas Metamedia</span>
+                    </div>
                 </a>
 
-                <div class="nav-link nav-desktop hidden md:flex gap-4">
-                    <a href="./index.html#about">Tentang Kami</a>
+                <div class="nav-link nav-desktop hidden lg:flex gap-1">
+                    <a href="./index.html#about">Tentang</a>
                     <a href="./index.html#divisi">Divisi</a>
-                    <a href="./index.html#anggota">Anggota</a>
+                    <a href="./index.html#anggota">Pengurus</a>
                     <a href="./index.html#dkr">DKR</a>
                     <a href="./index.html#kegiatan">Kegiatan</a>
-                    <a href="./gallery.html" class="active">Gallery</a>
+                    <a href="./gallery.html" class="active">Galeri</a>
                     <a href="./index.html#faq">FAQ</a>
                     <a href="./index.html#contact">Kontak</a>
+                    <a href="./daftar.html" class="nav-cta ml-2">
+                        <span>Daftar</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
                 </div>
 
-                <div class="nav-mobile flex justify-end md:hidden">
+                <div class="nav-mobile flex justify-end lg:hidden">
                     <img src="./assets/img/menu.svg" alt="Buka menu"
-                        class="w-8 h-8" id="gallery-menu-toggle">
+                        class="w-8 h-8 cursor-pointer" id="gallery-menu-toggle">
 
                     <div class="nav-link nav-mobile-menu"
                         id="gallery-mobile-menu">
                         <a href="./index.html#about">Tentang Kami</a>
                         <a href="./index.html#divisi">Divisi</a>
-                        <a href="./index.html#anggota">Anggota</a>
+                        <a href="./index.html#anggota">Pengurus &amp; Anggota</a>
                         <a href="./index.html#dkr">DKR</a>
                         <a href="./index.html#kegiatan">Kegiatan</a>
-                        <a href="./gallery.html" class="active">Gallery</a>
+                        <a href="./gallery.html" class="active">Galeri</a>
                         <a href="./index.html#faq">FAQ</a>
                         <a href="./index.html#contact">Kontak</a>
+                        <a href="./daftar.html" class="mobile-cta">Daftar Sekarang</a>
                     </div>
                 </div>
             </nav>
         </header>
 
         <main class="gallery-main">
+            <div class="gallery-hero-banner">
+                <div class="gallery-hero-inner" data-aos="fade-up">
+                    <span class="gallery-hero-badge">
+                        <i class="fa-regular fa-images"></i>
+                        <span>Dokumentasi Visual</span>
+                    </span>
+                    <h1>Galeri Relawan TIK</h1>
+                    <p>
+                        Kumpulan momen, kegiatan pengabdian, workshop, dan kebersamaan Relawan TIK Komisariat Universitas Metamedia.
+                    </p>
+                </div>
+            </div>
+
             <section class="gallery-section" aria-labelledby="gallery-title">
-                <div class="gallery-shell">
-                    <div class="gallery-heading" data-aos="fade-up"
-                        data-aos-duration="700">
-
-                        <div class="gallery-title-row">
-                            <div class="gallery-title-wrap">
-                                <h1 id="gallery-title">GALLERY</h1>
-                            </div>
+                <div class="gallery-shell" data-aos="fade-up">
+                    <div class="gallery-toolbar">
+                        <div class="gallery-count" id="gallery-title">
+                            <i class="fa-solid fa-camera-retro"></i>
+                            <span>12 Foto Dokumentasi Pilihan (Klik foto untuk memperbesar)</span>
                         </div>
-
-                        <p class="!text-sm md:!text-base">
-                            Dokumentasi kegiatan dan momen Relawan TIK
-                            Komisariat
-                            Universitas Metamedia.
-                        </p>
+                        <a href="./index.html" class="gallery-back-link">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                            <span>Kembali ke Beranda</span>
+                        </a>
                     </div>
 
                     <div class="gallery-grid" aria-label="Koleksi foto galeri">
@@ -212,6 +229,60 @@
                     </div>
                 </div>
             </section>
+
+            <footer class="footer-section">
+                <div class="footer-container">
+                    <div class="footer-left">
+                        <div class="footer-brand">
+                            <img loading="lazy"
+                                src="./assets/img/logo/rtik2.png" alt="Logo RTIK"
+                                class="footer-logo">
+                            <div>
+                                <div class="footer-title">Relawan TIK</div>
+                                <div class="footer-sub">Komisariat Universitas Metamedia</div>
+                            </div>
+                        </div>
+                        <p class="footer-desc">
+                            Mendorong literasi digital, penguatan kompetensi TIK, dan pengabdian masyarakat bersama mahasiswa Universitas Metamedia.
+                        </p>
+                    </div>
+                    <div class="footer-center">
+                        <h4>Navigasi</h4>
+                        <div class="flex gap-x-12">
+                            <ul class="footer-links">
+                                <li><a href="./index.html#hero">Beranda</a></li>
+                                <li><a href="./index.html#about">Tentang</a></li>
+                                <li><a href="./index.html#divisi">Divisi</a></li>
+                                <li><a href="./index.html#contact">Kontak</a></li>
+                            </ul>
+                            <ul class="footer-links">
+                                <li><a href="./index.html#anggota">Pengurus</a></li>
+                                <li><a href="./index.html#kegiatan">Kegiatan</a></li>
+                                <li><a href="./gallery.html">Galeri</a></li>
+                                <li><a href="./daftar.html">Pendaftaran</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-right">
+                        <h4>Ikuti Kami</h4>
+                        <div class="footer-socials">
+                            <a href="mailto:rtikkomsatmetamedia@gmail.com" aria-label="Email"><i
+                                    class="fa-solid fa-envelope"></i></a>
+                            <a href="https://wa.me/6282285022787" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                    class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.instagram.com/rtikkomsat_metamedia"
+                                target="_blank" rel="noopener" aria-label="Instagram"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com/@relawantikstmikindonesiapa864"
+                                target="_blank" rel="noopener" aria-label="YouTube"><i
+                                    class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025–2026 Relawan TIK Komisariat Universitas Metamedia. Salam Relawan, Salam Teknologi.</p>
+                </div>
+            </footer>
         </main>
 
         <!-- Lightbox -->
@@ -220,11 +291,22 @@
                 aria-label="Tutup">
                 <i class="fa-solid fa-xmark"></i>
             </button>
+            <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button"
+                aria-label="Foto sebelumnya">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button"
+                aria-label="Foto berikutnya">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
             <div class="lightbox-content" role="dialog" aria-modal="true"
                 aria-label="Preview gambar">
                 <img id="lightbox-image" src="" alt="">
-                <p id="lightbox-title"></p>
+                <div class="lightbox-meta">
+                    <p id="lightbox-title"></p>
+                    <span class="lightbox-counter" id="lightbox-counter">1 / 12</span>
+                </div>
             </div>
         </div>
 

@@ -19,34 +19,44 @@
     </head>
 
     <body>
-        <header data-aos="fade-down" data-aos-duration="1000">
+        <header data-aos="fade-down" data-aos-duration="800">
             <nav
-                class="h-full flex justify-between items-center px-10 md:px-[100px] ">
-                <a href="./index.html">
-                    <img loading="lazy" src="./assets/img/logo/rtik2.png"
-                        alt="logo rtik" width="45">
+                class="h-full max-w-[1280px] mx-auto flex justify-between items-center px-6 md:px-12">
+                <a href="./index.html" class="brand-link">
+                    <img loading="eager" src="./assets/img/logo/rtik2.png"
+                        alt="logo rtik" width="42" height="42">
+                    <div class="brand-text">
+                        <span class="brand-name">Relawan TIK</span>
+                        <span class="brand-sub">Universitas Metamedia</span>
+                    </div>
                 </a>
-                <div class="nav-link nav-desktop hidden md:flex gap-4">
-                    <a href="#about">Tentang Kami</a>
+                <div class="nav-link nav-desktop hidden lg:flex gap-1">
+                    <a href="#about">Tentang</a>
                     <a href="#divisi">Divisi</a>
-                    <a href="#anggota">Anggota</a>
+                    <a href="#anggota">Pengurus</a>
                     <a href="#dkr">DKR</a>
                     <a href="#kegiatan">Kegiatan</a>
-                    <a href="./gallery.html">Gallery</a>
+                    <a href="./gallery.html">Galeri</a>
                     <a href="#faq">FAQ</a>
                     <a href="#contact">Kontak</a>
+                    <a href="./daftar.html" class="nav-cta ml-2">
+                        <span>Daftar</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
                 </div>
-                <div class="nav-mobile flex justify-end md:hidden">
-                    <img loading="lazy" src="./assets/img/menu.svg" alt="manu"
-                        class="w-8 h-8" id="menu-toggle">
+                <div class="nav-mobile flex justify-end lg:hidden">
+                    <img loading="eager" src="./assets/img/menu.svg" alt="menu"
+                        class="w-8 h-8 cursor-pointer" id="menu-toggle">
                     <div class="nav-link nav-mobile-menu">
                         <a href="#about">Tentang Kami</a>
-                        <a href="#anggota">Anggota</a>
+                        <a href="#divisi">Divisi</a>
+                        <a href="#anggota">Pengurus &amp; Anggota</a>
                         <a href="#dkr">DKR</a>
                         <a href="#kegiatan">Kegiatan</a>
-                        <a href="./gallery.html">Gallery</a>
+                        <a href="./gallery.html">Galeri</a>
                         <a href="#faq">FAQ</a>
                         <a href="#contact">Kontak</a>
+                        <a href="./daftar.html" class="mobile-cta">Daftar Sekarang</a>
                     </div>
                 </div>
             </nav>
@@ -55,38 +65,99 @@
             </div>
         </header>
         <main><!-- Start Hero -->
-            <section id="hero" class="relative h-[100dvh] overflow-hidden">
+            <section id="hero" class="relative min-h-[100dvh] overflow-hidden">
                 <div class="hero-bg absolute inset-0"></div>
+                <div class="hero-grid-overlay" aria-hidden="true"></div>
                 <img loading="eager" src="./assets/img/hero-bg.webp"
                     alt="hero-bg" class="hero-image h-full w-full object-cover">
                 <div class="hero-particles" aria-hidden="true"></div>
-                <div class="absolute top-1/2 transform -translate-y-1/2 px-10 left-0 md:left-[100px] md:-translate-x-0 z-10 text-white"
-                    data-aos="fade-up" data-aos-duration="1000">
-                    <div>
-                        <h1 class="text-5xl md:text-5xl font-bold">Relawan TIK
-                            Komisariat<br>Universitas Metamedia</h1>
-                        <p class="text-2xl sm:text-xl max-w-[100dvw]">“Salam
-                            Relawan, Salam Teknologi”</p>
+                <div class="hero-content text-white"
+                    data-aos="fade-up" data-aos-duration="900">
+                    <div class="max-w-3xl">
+                        <div class="hero-eyebrow">
+                            <span class="hero-pulse-dot" aria-hidden="true"></span>
+                            <span>Komisariat Universitas Metamedia • Periode 2025/2026</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                            Relawan TIK Komisariat<br>
+                            <span class="hero-highlight">Universitas Metamedia</span>
+                        </h1>
+                        <p class="mt-4 text-lg sm:text-xl font-medium text-sky-100/95">
+                            “Salam Relawan, Salam Teknologi”
+                        </p>
+                        <p class="mt-3 text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">
+                            Wadah kolaborasi mahasiswa di bidang teknologi informasi dan komunikasi untuk mendorong literasi digital, pengembangan kompetensi, serta pengabdian nyata bagi masyarakat.
+                        </p>
+                        <div class="mt-8 flex flex-wrap items-center gap-4">
+                            <a href="./daftar.html" class="hero-btn-primary">
+                                <span>Daftar Sekarang</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="#about" class="hero-btn-secondary">
+                                <i class="fa-regular fa-compass"></i>
+                                <span>Jelajahi Profil</span>
+                            </a>
+                        </div>
                     </div>
-                    <div class="mt-8"><a href="./daftar.html"
-                            class="border-2 border-white rounded-md font-bold px-6 py-4">Daftar
-                            Sekarang</a></div>
+
+                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="150">
+                        <div class="hero-stat-item">
+                            <div class="hero-stat-value">12+ Tahun</div>
+                            <div class="hero-stat-label">Mengabdi &amp; Berinovasi</div>
+                        </div>
+                        <div class="hero-stat-item">
+                            <div class="hero-stat-value">5 Divisi</div>
+                            <div class="hero-stat-label">Struktur Aktif &amp; Solid</div>
+                        </div>
+                        <div class="hero-stat-item">
+                            <div class="hero-stat-value">14 Pengurus</div>
+                            <div class="hero-stat-label">Inti &amp; Anggota Divisi</div>
+                        </div>
+                        <div class="hero-stat-item">
+                            <div class="hero-stat-value">Terbuka</div>
+                            <div class="hero-stat-label">Untuk Semua Jurusan</div>
+                        </div>
+                    </div>
                 </div>
             </section><!-- End Hero --><!-- Start About -->
             <section id="about">
-                <h2 class="section-title" data-aos="fade-up">Tentang Relawan TIK
-                </h2>
-                <div
-                    class="about-content flex justify-center mt-5 flex-col md:flex-row gap-y-10 h-full">
-                    <div class="about-img" data-aos="fade-up"><img
-                            loading="lazy" src="./assets/img/logo/rtik2.png"
-                            class="w-[270px] mx-auto"
-                            alt="Logo RTIK Universitas Metamedia"></div>
-                    <div
-                        class="about-text w-full md:w-2/5 text-left md:text-left relative left-0 md:left-[15%] flex flex-col gap-4">
-                        <div data-aos="fade-up">
-                            <h3 class="font-semibold text-xl">Siapa Kami?</h3>
-                            <p><span class="font-semibold">Relawan TIK
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Profil Organisasi</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Tentang Relawan TIK</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Mengenal lebih dekat peran, visi, dan misi kami dalam membangun ekosistem literasi digital di kampus dan masyarakat.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-logo-card" data-aos="fade-up">
+                        <img loading="lazy" src="./assets/img/logo/rtik2.png"
+                            alt="Logo RTIK Universitas Metamedia">
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">RTIK Komsat Metamedia</h3>
+                        <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+                            Organisasi mahasiswa penggerak literasi digital &amp; pengabdian teknologi informasi.
+                        </p>
+                        <div class="about-pillars">
+                            <span class="about-pillar-tag">Inovatif</span>
+                            <span class="about-pillar-tag">Kolaboratif</span>
+                            <span class="about-pillar-tag">Adaptif</span>
+                        </div>
+                    </div>
+
+                    <div class="about-cards-stack">
+                        <div class="about-card" data-aos="fade-up">
+                            <div class="about-card-head">
+                                <span class="about-card-icon">
+                                    <i class="fa-solid fa-users-rays"></i>
+                                </span>
+                                <h3>Siapa Kami?</h3>
+                            </div>
+                            <p><span class="font-semibold text-slate-900">Relawan TIK
                                     Komisariat Universitas Metamedia</span>
                                 adalah organisasi mahasiswa yang bergerak di
                                 bidang teknologi informasi dan komunikasi. Kami
@@ -96,47 +167,73 @@
                                 terciptanya generasi yang cerdas, kreatif, dan
                                 adaptif terhadap perkembangan teknologi.</p>
                         </div>
-                        <div data-aos="fade-up">
-                            <div>
-                                <h3 class="font-semibold text-xl">Visi</h3>
+
+                        <div class="about-vm-grid">
+                            <div class="about-card" data-aos="fade-up" data-aos-delay="50">
+                                <div class="about-card-head">
+                                    <span class="about-card-icon">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </span>
+                                    <h3>Visi</h3>
+                                </div>
                                 <p>Menjadi organisasi mahasiswa yang
                                     berintegritas, inovatif, dan siap
                                     berkontribusi dalam pemberdayaan masyarakat
-                                    melalui teknologi informasi dan komunikasi
-                                </p>
+                                    melalui teknologi informasi dan komunikasi.</p>
                             </div>
-                            <div class="mt-4">
-                                <h3 class="font-semibold text-xl">Misi</h3>
-                                <ol class="list-decimal list-outside ms-3">
-                                    <li>Mengembangkan kemampuan anggota di
-                                        bidang TIK dan komunikasi.</li>
-                                    <li>Membangun relasi dan kolaborasi dengan
-                                        berbagai pihak.</li>
-                                    <li>Memberdayakan masyarakat melalui
-                                        literasi digital dan pelatihan
-                                        teknologi.</li>
+
+                            <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+                                <div class="about-card-head">
+                                    <span class="about-card-icon">
+                                        <i class="fa-solid fa-rocket"></i>
+                                    </span>
+                                    <h3>Misi</h3>
+                                </div>
+                                <ol class="misi-list">
+                                    <li>
+                                        <span class="misi-num">1</span>
+                                        <span>Mengembangkan kemampuan anggota di bidang TIK dan komunikasi.</span>
+                                    </li>
+                                    <li>
+                                        <span class="misi-num">2</span>
+                                        <span>Membangun relasi dan kolaborasi dengan berbagai pihak.</span>
+                                    </li>
+                                    <li>
+                                        <span class="misi-num">3</span>
+                                        <span>Memberdayakan masyarakat melalui literasi digital dan pelatihan teknologi.</span>
+                                    </li>
                                 </ol>
                             </div>
                         </div>
                     </div>
                 </div>
             </section><!-- End About --><!-- Start Divisi -->
-            <section id="divisi" class="py-16">
-                <h2 class="section-title text-center mb-10" data-aos="fade-up">
-                    Divisi Kami</h2>
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <section id="divisi">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-solid fa-sitemap"></i>
+                        <span>Struktur Kerja</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Divisi Kami</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Lima pilar utama yang menggerakkan program kerja, pengabdian, dan pengembangan anggota Relawan TIK Universitas Metamedia.
+                    </p>
+                </div>
+                <div class="divisi-grid">
                     <!-- Divisi Internal -->
-                    <div class="card bg-white rounded-xl p-6"
-                        data-aos="fade-up">
-                        <div class="flex items-center gap-4 mb-4">
+                    <div class="card" data-aos="fade-up">
+                        <div class="flex items-center gap-4 mb-5">
                             <div
-                                class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-full">
+                                class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-2xl shrink-0">
                                 <i
                                     class="fa-solid fa-users text-blue-600 text-xl"></i>
                             </div>
-                            <h3 class="text-xl font-semibold">Divisi Internal
-                            </h3>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Divisi Internal</h3>
+                                <span class="text-xs font-medium text-slate-500">Kedisiplinan &amp; Kesejahteraan Anggota</span>
+                            </div>
                         </div>
                         <ul class="divisi-list short-text">
                             <li>Memantau dan mengkoreksi kedisiplinan setiap
@@ -167,15 +264,17 @@
                             class="read-more text-blue-600 cursor-pointer">Baca
                             selengkapnya...</button>
                     </div><!-- Divisi Humas -->
-                    <div class="card bg-white rounded-xl p-6"
-                        data-aos="fade-up">
-                        <div class="flex items-center gap-4 mb-4">
+                    <div class="card" data-aos="fade-up">
+                        <div class="flex items-center gap-4 mb-5">
                             <div
-                                class="w-12 h-12 flex items-center justify-center bg-green-100 rounded-full">
+                                class="w-12 h-12 flex items-center justify-center bg-emerald-100 rounded-2xl shrink-0">
                                 <i
-                                    class="fa-solid fa-handshake text-green-600 text-xl"></i>
+                                    class="fa-solid fa-handshake text-emerald-600 text-xl"></i>
                             </div>
-                            <h3 class="text-xl font-semibold">Humas</h3>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Humas</h3>
+                                <span class="text-xs font-medium text-slate-500">Relasi Mitra &amp; Citra Organisasi</span>
+                            </div>
                         </div>
                         <ul class="divisi-list short-text">
                             <li>Mengelola kegiatan eksternal organisasi (relasi
@@ -201,15 +300,17 @@
                             class="read-more text-blue-600 cursor-pointer">Baca
                             selengkapnya...</button>
                     </div><!-- Divisi Litbang -->
-                    <div class="card bg-white rounded-xl p-6"
-                        data-aos="fade-up">
-                        <div class="flex items-center gap-4 mb-4">
+                    <div class="card" data-aos="fade-up">
+                        <div class="flex items-center gap-4 mb-5">
                             <div
-                                class="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-full">
+                                class="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-2xl shrink-0">
                                 <i
                                     class="fa-solid fa-flask text-purple-600 text-xl"></i>
                             </div>
-                            <h3 class="text-xl font-semibold">Litbang</h3>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Litbang</h3>
+                                <span class="text-xs font-medium text-slate-500">Riset, Inovasi &amp; Pengembangan</span>
+                            </div>
                         </div>
                         <ul class="divisi-list short-text">
                             <li>Membuat terobosan yang meningkatkan kemajuan
@@ -234,16 +335,17 @@
                             class="read-more text-blue-600 cursor-pointer">Baca
                             selengkapnya...</button>
                     </div><!-- Divisi TOT -->
-                    <div class="card bg-white rounded-xl p-6"
-                        data-aos="fade-up">
-                        <div class="flex items-center gap-4 mb-4">
+                    <div class="card" data-aos="fade-up">
+                        <div class="flex items-center gap-4 mb-5">
                             <div
-                                class="w-12 h-12 flex items-center justify-center bg-yellow-100 rounded-full">
+                                class="w-12 h-12 flex items-center justify-center bg-amber-100 rounded-2xl shrink-0">
                                 <i
-                                    class="fa-solid fa-chalkboard-user text-yellow-600 text-xl"></i>
+                                    class="fa-solid fa-chalkboard-user text-amber-600 text-xl"></i>
                             </div>
-                            <h3 class="text-xl font-semibold">Training Of
-                                Trainer (TOT)</h3>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Training Of Trainer (TOT)</h3>
+                                <span class="text-xs font-medium text-slate-500">Pelatihan Softskill &amp; Pemateri</span>
+                            </div>
                         </div>
                         <ul class="divisi-list short-text">
                             <li>Bertanggung jawab atas kelangsungan pelatihan
@@ -272,15 +374,17 @@
                             class="read-more text-blue-600 cursor-pointer">Baca
                             selengkapnya...</button>
                     </div><!-- Divisi Infokom -->
-                    <div class="card bg-white rounded-xl p-6"
-                        data-aos="fade-up">
-                        <div class="flex items-center gap-4 mb-4">
+                    <div class="card" data-aos="fade-up">
+                        <div class="flex items-center gap-4 mb-5">
                             <div
-                                class="w-12 h-12 flex items-center justify-center bg-red-100 rounded-full">
+                                class="w-12 h-12 flex items-center justify-center bg-rose-100 rounded-2xl shrink-0">
                                 <i
-                                    class="fa-solid fa-bullhorn text-red-600 text-xl"></i>
+                                    class="fa-solid fa-bullhorn text-rose-600 text-xl"></i>
                             </div>
-                            <h3 class="text-xl font-semibold">Infokom</h3>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900">Infokom</h3>
+                                <span class="text-xs font-medium text-slate-500">Publikasi &amp; Media Kreatif</span>
+                            </div>
                         </div>
                         <ul class="divisi-list short-text">
                             <li>Mengelola akun media sosial organisasi Relawan
@@ -308,9 +412,20 @@
                 </div>
             </section><!-- End Divisi --><!-- Start Anggota -->
             <section id="anggota" class="anggota">
-                <h2 class="section-title" data-aos="fade-up">Kepengurusan Inti
-                </h2>
-                <div class="card-list">
+                <div class="anggota-container">
+                    <div class="section-header" data-aos="fade-up">
+                        <span class="section-badge">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span>Periode 2025/2026</span>
+                        </span>
+                        <div>
+                            <h2 class="section-title">Kepengurusan Inti</h2>
+                        </div>
+                        <p class="section-subtitle">
+                            Jajaran pengurus inti yang memimpin koordinasi dan arah strategis Relawan TIK Universitas Metamedia.
+                        </p>
+                    </div>
+                    <div class="card-list inti-grid">
                     <div class="card" data-aos="fade-up">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/kepengurusan-inti/rehan.webp"
@@ -363,10 +478,28 @@
                         </div>
                     </div>
                 </div>
-                <h2 class="section-title mt-10" data-aos="fade-up">Anggota
-                    Divisi</h2>
-                <div class="card-list">
-                    <div class="card" data-aos="fade-up">
+                <div class="section-header mt-20" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-solid fa-people-group"></i>
+                        <span>Tim Pelaksana</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Anggota Divisi</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Pilih divisi untuk melihat koordinator dan anggota yang bertugas di masing-masing bidang.
+                    </p>
+                </div>
+                <div class="anggota-filters" role="tablist" aria-label="Filter anggota berdasarkan divisi" data-aos="fade-up">
+                    <button type="button" class="filter-tab active" data-filter="all">Semua (10)</button>
+                    <button type="button" class="filter-tab" data-filter="internal">Internal</button>
+                    <button type="button" class="filter-tab" data-filter="humas">Humas</button>
+                    <button type="button" class="filter-tab" data-filter="litbang">Litbang</button>
+                    <button type="button" class="filter-tab" data-filter="tot">TOT</button>
+                    <button type="button" class="filter-tab" data-filter="infokom">Infokom</button>
+                </div>
+                <div class="card-list" id="anggota-divisi-list">
+                    <div class="card" data-aos="fade-up" data-divisi="internal">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/citra.webp"
                                 alt="anggota">
@@ -380,7 +513,7 @@
                                 Universitas Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="internal">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/aurel.webp"
                                 alt="anggota">
@@ -393,7 +526,7 @@
                                 periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="humas">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/bila.webp"
                                 alt="anggota"></div>
@@ -405,7 +538,7 @@
                                 Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="humas">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/valva.webp"
                                 alt="anggota">
@@ -418,7 +551,7 @@
                                 periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="litbang">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/farid.webp"
                                 alt="anggota">
@@ -432,7 +565,7 @@
                                 Universitas Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="litbang">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/rian.webp"
                                 alt="anggota"></div>
@@ -444,20 +577,20 @@
                                 periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="tot">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/ega.webp"
                                 alt="anggota"></div>
                         <div class="card-body">
                             <div class="card-title">
                                 <h3>Muhammad Ega Dermawan</h3><span>Kordiv
-                                    Traning Of Trainer</span>
+                                    Training Of Trainer</span>
                             </div>
-                            <p>Koordinator Divisi Traning Of Trainer Relawan TIK
+                            <p>Koordinator Divisi Training Of Trainer Relawan TIK
                                 Universitas Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="tot">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/faldo.webp"
                                 alt="anggota">
@@ -471,7 +604,7 @@
                                 Universitas Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="infokom">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/faraz.jpg"
                                 alt="anggota"></div>
@@ -484,7 +617,7 @@
                                 Universitas Metamedia periode 2025/2026</p>
                         </div>
                     </div>
-                    <div class="card" data-aos="fade-up">
+                    <div class="card" data-aos="fade-up" data-divisi="infokom">
                         <div class="card-head"><img loading="lazy"
                                 src="./assets/img/anggota-divisi/difa.webp"
                                 alt="anggota"></div>
@@ -497,30 +630,27 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </section><!-- End Anggota --><!-- Start DKR -->
             <section id="dkr" class="dkr">
-                <div data-aos="fade-up">
-                    <h2 class="section-title">Dewan Kehormatan
-                        (DKR)
-                    </h2>
-
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Pembina &amp; Senioritas</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Dewan Kehormatan (DKR)</h2>
+                    </div>
                     <p class="dkr-description">
                         Dewan Kehormatan merupakan bagian dari Relawan TIK
-                        Komisariat
-                        Universitas Metamedia yang terdiri atas anggota senior
-                        dan/atau
-                        pengurus sebelumnya. Dewan Kehormatan berwenang
-                        menyelesaikan
-                        persoalan disiplin yang tidak lagi dapat diselesaikan
-                        oleh
-                        Divisi
-                        Internal, serta memberikan bimbingan dan membantu
-                        meningkatkan
-                        keterampilan anggota sesuai kebutuhan dan kapasitasnya.
+                        Komisariat Universitas Metamedia yang terdiri atas anggota senior
+                        dan/atau pengurus sebelumnya. Dewan Kehormatan berwenang
+                        menyelesaikan persoalan disiplin yang tidak lagi dapat diselesaikan
+                        oleh Divisi Internal, serta memberikan bimbingan dan membantu
+                        meningkatkan keterampilan anggota sesuai kebutuhan dan kapasitasnya.
                     </p>
-                    <p class="dkr-description">
-                        Dewan Kehormatan Relawan TIK Komisariat Universitas
-                        Metamedia
+                    <p class="dkr-description dkr-note">
+                        Dewan Kehormatan Relawan TIK Komisariat Universitas Metamedia
                         dipilih melalui Musyawarah Besar.
                     </p>
                 </div>
@@ -567,7 +697,18 @@
                 </div>
             </section><!-- End DKR --><!-- Start Kegiatan -->
             <section id="kegiatan" class="kegiatan">
-                <h2 class="section-title" data-aos="fade-up">Kegiatan Kami</h2>
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Dokumentasi Program</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Kegiatan Kami</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Rangkaian agenda, seminar, workshop, dan pengabdian yang telah dilaksanakan oleh Relawan TIK Universitas Metamedia.
+                    </p>
+                </div>
                 <div class="cards w-full" id="cards-container">
                     <div class="card" data-aos="fade-up">
                         <div class="card-img">
@@ -733,29 +874,43 @@
                                 target="_blank">Lihat Selengkapnya</a>
                         </div>
                     </div>
-                </div><button class="mt-4" id="see-more" data-aos="fade-up">Show
-                    More</button>
+                </div>
+                <button id="see-more" data-aos="fade-up">
+                    <span>Tampilkan Semua Kegiatan</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
             </section><!-- Start FAQ -->
             <section id="faq" class="faq-section">
-                <h2 class="section-title" data-aos="fade-up">Pertanyaan Umum
-                </h2>
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-badge">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>Bantuan &amp; Informasi</span>
+                    </span>
+                    <div>
+                        <h2 class="section-title">Pertanyaan Umum</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Jawaban atas beberapa pertanyaan yang paling sering diajukan seputar keanggotaan Relawan TIK.
+                    </p>
+                </div>
+                <div class="faq-list">
                 <div class="faq-item" data-aos="fade-up"><button
                         class="faq-question">Siapa yang bisa bergabung dengan
                         Relawan TIK? <img loading="lazy"
                             src="./assets/img/Vector.svg" class="arrow"
                             alt="arrow"></button>
-                    <div class="faq-answer">
+                    <div class="faq-answer"><div class="faq-answer-inner">
                         <p>Semua mahasiswa aktif di Universitas Metamedia dapat
                             bergabung dengan Relawan TIK melalui form
                             pendaftaran atau melalui kegiatan open recruitment
                             yang diselenggarakan oleh kampus</p>
-                    </div>
+                    </div></div>
                 </div>
                 <div class="faq-item" data-aos="fade-up"><button
                         class="faq-question">Apa keuntungan bergabung Relawan
                         TIK? <img loading="lazy" src="./assets/img/Vector.svg"
                             class="arrow" alt="arrow"></button>
-                    <div class="faq-answer">
+                    <div class="faq-answer"><div class="faq-answer-inner">
                         <p>Teman-teman akan mendapatkan pengalaman baru dalam
                             berorganisasi, memperluas relasi, serta melatih dan
                             mengembangkan kemampuan di bidang teknologi
@@ -764,88 +919,110 @@
                             keterampilan public speaking yang efektif agar mampu
                             menyampaikan gagasan dengan percaya diri dan tampil
                             profesional saat berbicara di hadapan publik.</p>
-                    </div>
+                    </div></div>
                 </div>
                 <div class="faq-item" data-aos="fade-up"><button
                         class="faq-question">Apakah anggota harus memiliki latar
                         belakang IT? <img loading="lazy"
                             src="./assets/img/Vector.svg" class="arrow"
                             alt="arrow"></button>
-                    <div class="faq-answer">
+                    <div class="faq-answer"><div class="faq-answer-inner">
                         <p>Tidak harus. RTIK terbuka untuk semua jurusan. Kami
                             percaya setiap mahasiswa bisa berkontribusi sesuai
                             minat dan keahliannya, baik di bidang teknologi,
                             komunikasi, desain, maupun manajemen organisasi.</p>
-                    </div>
+                    </div></div>
                 </div>
                 <div class="faq-item" data-aos="fade-up"><button
                         class="faq-question">Bagaimana cara bergabung menjadi
                         anggota? <img loading="lazy"
                             src="./assets/img/Vector.svg" class="arrow"
                             alt="arrow"></button>
-                    <div class="faq-answer">
+                    <div class="faq-answer"><div class="faq-answer-inner">
                         <p>Mahasiswa Universitas Metamedia dapat bergabung
                             dengan mendaftar melalui kegiatan Open Recruitment
                             yang diadakan di Universitas Metamedia. Informasi
                             rekrutmen diumumkan di media sosial resmi dan
                             website RTIK Komisariat Universitas Metamedia.</p>
-                    </div>
+                    </div></div>
+                </div>
                 </div>
             </section><!-- End FAQ --><!-- Start Contact -->
             <section id="contact">
                 <div class="contact-section">
-                    <h2 class="section-title" data-aos="fade-up">Hubungi Kami
-                    </h2>
-                    <div class="contact-container flex flex-col md:flex-row">
+                    <div class="section-header" data-aos="fade-up">
+                        <span class="section-badge">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>Terhubung Dengan Kami</span>
+                        </span>
+                        <div>
+                            <h2 class="section-title">Hubungi Kami</h2>
+                        </div>
+                        <p class="section-subtitle">
+                            Punya pertanyaan, ajakan kolaborasi, atau ingin berdiskusi? Kirim pesan langsung kepada tim kami.
+                        </p>
+                    </div>
+                    <div class="contact-container">
                         <!-- Informasi Kontak -->
-                        <div class="contact-card shadow-md" data-aos="fade-up">
+                        <div class="contact-card" data-aos="fade-up">
                             <h3>Informasi Kontak</h3>
                             <div class="contact-info">
                                 <div class="contact-info-item"><i
                                         class="fas fa-phone"></i>
-                                    <div><strong>Telepon</strong><br>+62
-                                        822-8502-2787</div>
+                                    <div><strong>Telepon / WhatsApp</strong>
+                                        <a href="https://wa.me/6282285022787" target="_blank" rel="noopener">+62 822-8502-2787</a>
+                                    </div>
                                 </div>
                                 <div class="contact-info-item"><i
                                         class="fas fa-envelope"></i>
-                                    <div><strong>Email</strong><br>
-                                        <p class="break-all">
-                                            rtikkomsatmetamedia@gmail.com</p>
+                                    <div><strong>Email</strong>
+                                        <a class="break-all" href="mailto:rtikkomsatmetamedia@gmail.com">
+                                            rtikkomsatmetamedia@gmail.com</a>
                                     </div>
                                 </div>
                                 <div class="contact-info-item"><i
                                         class="fas fa-map-marker-alt"></i>
-                                    <div><strong>Alamat</strong><br>Jl. Khatib
-                                        Sulaiman Kel No.1, RT.004/RW.006, Lolong
-                                        Belanti, Kec. Padang Utara, Kota Padang,
-                                        Sumatera Barat</div>
+                                    <div><strong>Alamat</strong>
+                                        <p>Jl. Khatib Sulaiman Kel No.1, RT.004/RW.006, Lolong Belanti, Kec. Padang Utara, Kota Padang, Sumatera Barat</p>
+                                    </div>
                                 </div>
                             </div>
                         </div><!-- Form Kirim Pesan -->
-                        <div class="contact-card shadow-md" data-aos="fade-up">
-                            <h3>Kirim Pesan</h3>
+                        <div class="contact-card" data-aos="fade-up">
+                            <h3>Kirim Pesan via WhatsApp</h3>
                             <form id="contact-form" class="contact-form"><label
                                     for="name">Nama</label> <input type="text"
                                     id="name" name="name"
                                     placeholder="Nama lengkap" required> <label
                                     for="message">Pesan</label> <textarea
                                     id="message" name="message"
-                                    placeholder="Tulis pesan anda"
+                                    placeholder="Tulis pesan anda..."
                                     required></textarea> <button
-                                    type="submit">Kirim</button></form>
+                                    type="submit"><i class="fab fa-whatsapp"></i><span>Kirim via WhatsApp</span></button></form>
                         </div>
                     </div>
                 </div>
             </section><!-- End Contact --><!-- Start Footer -->
             <footer class="footer-section">
                 <div class="footer-container"><!-- Kiri -->
-                    <div class="footer-left"><img loading="lazy"
-                            src="./assets/img/logo/rtik2.png" alt="Logo RTIK"
-                            class="footer-logo"></div>
+                    <div class="footer-left">
+                        <div class="footer-brand">
+                            <img loading="lazy"
+                                src="./assets/img/logo/rtik2.png" alt="Logo RTIK"
+                                class="footer-logo">
+                            <div>
+                                <div class="footer-title">Relawan TIK</div>
+                                <div class="footer-sub">Komisariat Universitas Metamedia</div>
+                            </div>
+                        </div>
+                        <p class="footer-desc">
+                            Mendorong literasi digital, penguatan kompetensi TIK, dan pengabdian masyarakat bersama mahasiswa Universitas Metamedia.
+                        </p>
+                    </div>
                     <!-- Tengah -->
                     <div class="footer-center">
                         <h4>Navigasi</h4>
-                        <div class="flex gap-x-10">
+                        <div class="flex gap-x-12">
                             <ul class="footer-links">
                                 <li><a href="#hero">Beranda</a></li>
                                 <li><a href="#about">Tentang</a></li>
@@ -853,30 +1030,31 @@
                                 <li><a href="#contact">Kontak</a></li>
                             </ul>
                             <ul class="footer-links">
-                                <li><a href="#anggota">Anggota</a></li>
+                                <li><a href="#anggota">Pengurus</a></li>
                                 <li><a href="#kegiatan">Kegiatan</a></li>
-                                <li><a href="gallery.html">Galeri</a></li>
-                                <li><a href="#faq">FAQ</a></li>
+                                <li><a href="./gallery.html">Galeri</a></li>
+                                <li><a href="./daftar.html">Pendaftaran</a></li>
                             </ul>
                         </div>
                     </div><!-- Kanan -->
                     <div class="footer-right">
                         <h4>Ikuti Kami</h4>
-                        <div class="footer-socials"><a href="#"><i
-                                    class="fab fa-tiktok"></i></a> <a
-                                href="#"><i
-                                    class="fa-solid fa-envelope"></i></a> <a
-                                href="https://www.instagram.com/rtikkomsat_metamedia"
-                                target="_blank"><i
-                                    class="fab fa-instagram"></i></a> <a
-                                href="https://youtube.com/@relawantikstmikindonesiapa864"
-                                target="_blank"><i
-                                    class="fab fa-youtube"></i></a></div>
+                        <div class="footer-socials">
+                            <a href="mailto:rtikkomsatmetamedia@gmail.com" aria-label="Email"><i
+                                    class="fa-solid fa-envelope"></i></a>
+                            <a href="https://wa.me/6282285022787" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                    class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.instagram.com/rtikkomsat_metamedia"
+                                target="_blank" rel="noopener" aria-label="Instagram"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com/@relawantikstmikindonesiapa864"
+                                target="_blank" rel="noopener" aria-label="YouTube"><i
+                                    class="fab fa-youtube"></i></a>
+                        </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
-                    <p>&copy; 2025 Relawan TIK Komisariat Universitas Metamedia.
-                    </p>
+                    <p>&copy; 2025–2026 Relawan TIK Komisariat Universitas Metamedia. Salam Relawan, Salam Teknologi.</p>
                 </div>
             </footer><!-- End Footer -->
         </main>
