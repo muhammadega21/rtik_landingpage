@@ -15,15 +15,55 @@ header {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   min-width: 0;
+}
+
+.brand-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-link:hover .brand-logos {
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.brand-logo-rtik {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-logo-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(148, 163, 184, 0.45);
+  flex-shrink: 0;
+}
+
+.brand-logo-komdigi {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .brand-name {
@@ -32,12 +72,14 @@ header {
   font-weight: 700;
   color: #0f172a;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand-sub {
   font-size: 11px;
   font-weight: 500;
   color: #64748b;
+  white-space: nowrap;
 }
 
 .nav-desktop {
@@ -389,6 +431,13 @@ header {
   margin-top: 2px;
 }
 
+@media (max-width: 1180px) {
+  .nav-desktop a {
+    padding: 7px 9px;
+    font-size: 13.5px;
+  }
+}
+
 @media (max-width: 1024px) {
   .impact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -404,12 +453,35 @@ header {
     top: 66px;
   }
 
+  .brand-link {
+    gap: 9px;
+  }
+
+  .brand-logos {
+    gap: 7px;
+    padding: 3px 8px;
+    border-radius: 11px;
+  }
+
+  .brand-logo-rtik {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-logo-divider {
+    height: 20px;
+  }
+
+  .brand-logo-komdigi {
+    height: 28px;
+  }
+
   .brand-name {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .brand-sub {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
   .hero-eyebrow {
