@@ -258,10 +258,8 @@
 .ig-metric-item {
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .ig-metric-val {
@@ -338,19 +336,15 @@
 
 .ig-phone-glow {
   position: absolute;
-  width: 310px;
-  height: 310px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
-  background: conic-gradient(
-    from 140deg,
-    rgba(245, 133, 41, 0.45),
-    rgba(221, 42, 123, 0.45),
-    rgba(129, 52, 175, 0.45),
-    rgba(56, 189, 248, 0.4),
-    rgba(245, 133, 41, 0.45)
+  background: radial-gradient(
+    circle,
+    rgba(221, 42, 123, 0.32) 0%,
+    rgba(129, 52, 175, 0.2) 45%,
+    transparent 72%
   );
-  filter: blur(46px);
-  opacity: 0.72;
   pointer-events: none;
 }
 
@@ -443,10 +437,8 @@
   gap: 8px;
   padding: 9px 14px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.88);
+  background: rgba(15, 23, 42, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;

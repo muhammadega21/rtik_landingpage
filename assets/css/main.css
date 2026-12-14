@@ -60,6 +60,8 @@ section:not(:first-child) {
   padding: 88px 100px;
   text-align: center;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 section:nth-child(odd):not(#hero) {

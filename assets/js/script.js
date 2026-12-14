@@ -17,7 +17,7 @@ function createHeroParticles() {
   const container = hero.querySelector(".hero-particles");
   if (!container || container.children.length) return;
 
-  const particleCount = window.innerWidth < 768 ? 18 : 32;
+  const particleCount = window.innerWidth < 768 ? 10 : 16;
 
   for (let i = 0; i < particleCount; i += 1) {
     const particle = document.createElement("span");
