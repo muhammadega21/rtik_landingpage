@@ -1,0 +1,19 @@
+PANDUAN MENARUH FOTO PENGURUS PER PERIODE
+========================================
+
+1. Masukkan foto pengurus ke dalam folder sesuai periodenya:
+   - 2026-2027/  -> foto pengurus aktif 2026/2027
+   - 2024-2025/  -> foto arsip 2024/2025
+   - 2023-2024/  -> foto arsip 2023/2024
+   - 2022-2023/  -> foto arsip 2022/2023
+   - 2021-2022/  -> foto arsip 2021/2022
+   (Catatan: foto 2025/2026 sudah lengkap di assets/img/kepengurusan-inti/ & assets/img/anggota-divisi/)
+
+2. Tips penamaan file foto agar mudah (hindari spasi):
+   Contoh: ketua.jpg, wakil.jpg, sekretaris.jpg, bendahara.jpg,
+           kordiv-internal.jpg, internal-1.jpg, dst.
+
+3. Setelah foto dimasukkan ke folder, buka file:
+   D:\rtik_landingpage\assets\js\pengurus-data.js
+   Lalu isi `foto: "./assets/img/periode/2026-2027/ketua.jpg"`
+   Atau langsung kirim foto + daftar namanya ke asisten agar otomatis dikompres & diisikan!

@@ -69,6 +69,7 @@ function animateHeroCounters() {
   });
 }
 
+initKepengurusanDanArsip();
 animateHeroCounters();
 
 // Navbar / smooth scroll
@@ -223,27 +224,219 @@ document.querySelectorAll(".read-more").forEach((button) => {
   });
 });
 
-// Filter Anggota Divisi
-const filterTabs = document.querySelectorAll(".anggota-filters .filter-tab");
-const divisiMemberCards = document.querySelectorAll("#anggota-divisi-list .card");
+// ==========================================================
+// Kepengurusan Aktif (2026/2027), Arsip Periode, & DKR
+// ==========================================================
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-filterTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const filter = tab.dataset.filter;
+function getInitials(name) {
+  const cleaned = String(name || "")
+    .replace(/\d{4}\/\d{4}/g, "")
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (!parts.length) return "RT";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
 
-    filterTabs.forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
+function renderCardHead(item, fallbackTag) {
+  if (item.foto) {
+    return `<img loading="lazy" decoding="async" src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nama)}">`;
+  }
+  const tag = fallbackTag || item.jabatan || "RTIK";
+  const theme = item.divisi ? ` data-theme="${escapeHtml(item.divisi)}"` : "";
+  return `
+    <div class="avatar-fallback"${theme} aria-hidden="true">
+      <div class="avatar-fallback-circle">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"/>
+        </svg>
+      </div>
+      <span class="avatar-fallback-tag">${escapeHtml(tag)}</span>
+    </div>
+  `;
+}
 
-    divisiMemberCards.forEach((card) => {
-      const match = filter === "all" || card.dataset.divisi === filter;
-      card.classList.toggle("is-hidden", !match);
+function renderMemberCard(item, extraAttrs = "") {
+  const divisiAttr = item.divisi ? ` data-divisi="${escapeHtml(item.divisi)}"` : "";
+  return `
+    <div class="card"${divisiAttr}${extraAttrs}>
+      <div class="card-head">${renderCardHead(item, item.jabatan)}</div>
+      <div class="card-body">
+        <div class="card-title">
+          <h3>${escapeHtml(item.nama)}</h3>
+          <span>${escapeHtml(item.jabatan)}</span>
+        </div>
+        <p>${escapeHtml(item.deskripsi)}</p>
+      </div>
+    </div>
+  `;
+}
+
+function initKepengurusanDanArsip() {
+  const data = window.RTIK_DATA;
+  if (!data) return;
+
+  // 1. Render Kepengurusan Inti Aktif (2026/2027)
+  const intiContainer = document.getElementById("inti-aktif-list");
+  if (intiContainer && Array.isArray(data.aktif?.inti)) {
+    intiContainer.innerHTML = data.aktif.inti
+      .map((item) => renderMemberCard(item))
+      .join("");
+  }
+
+  // 2. Render Anggota Divisi Aktif (2026/2027)
+  const anggotaContainer = document.getElementById("anggota-divisi-list");
+  const filterContainer = document.getElementById("anggota-aktif-filters");
+  if (anggotaContainer && Array.isArray(data.aktif?.anggota)) {
+    anggotaContainer.innerHTML = data.aktif.anggota
+      .map((item) => renderMemberCard(item))
+      .join("");
+
+    const allTab = filterContainer?.querySelector('[data-filter="all"]');
+    if (allTab) {
+      allTab.textContent = `Semua (${data.aktif.anggota.length})`;
+    }
+
+    const totalAktif =
+      (data.aktif.inti?.length || 0) + data.aktif.anggota.length;
+    const countEl = document.getElementById("aktif-pengurus-count");
+    if (countEl && totalAktif > 0) {
+      countEl.dataset.target = String(totalAktif);
+      countEl.textContent = String(totalAktif);
+    }
+
+    const filterTabs = filterContainer?.querySelectorAll(".filter-tab") || [];
+    const memberCards = anggotaContainer.querySelectorAll(".card");
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        filterTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        memberCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.divisi === filter;
+          card.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+  }
+
+  // 3. Render Menu Pemilih Arsip Kepengurusan Sebelumnya
+  const arsipTabsWrap = document.getElementById("arsip-periode-tabs");
+  const arsipContent = document.getElementById("arsip-content");
+  const arsipCloseBtn = document.getElementById("arsip-close-btn");
+  let activeArsipPeriode = null;
+
+  function closeArsip() {
+    activeArsipPeriode = null;
+    arsipTabsWrap
+      ?.querySelectorAll(".arsip-tab")
+      .forEach((btn) => btn.classList.remove("active"));
+    arsipContent?.classList.add("is-hidden");
+    arsipCloseBtn?.classList.add("is-hidden");
+  }
+
+  function renderArsipDetail(periodeObj) {
+    if (!arsipContent) return;
+
+    const intiHtml = periodeObj.inti?.length
+      ? `<div class="card-list inti-grid">${periodeObj.inti
+          .map((item) => renderMemberCard(item))
+          .join("")}</div>`
+      : `<div class="arsip-empty-box">Data Kepengurusan Inti periode ${escapeHtml(periodeObj.periode)} belum diinputkan.</div>`;
+
+    const anggotaHtml = periodeObj.anggota?.length
+      ? `<div class="card-list">${periodeObj.anggota
+          .map((item) => renderMemberCard(item))
+          .join("")}</div>`
+      : `<div class="arsip-empty-box">Data Anggota Divisi periode ${escapeHtml(periodeObj.periode)} sedang dalam proses pendataan.</div>`;
+
+    arsipContent.innerHTML = `
+      <div class="arsip-meta-bar">
+        <div class="arsip-meta-title">Kepengurusan Periode ${escapeHtml(periodeObj.periode)}</div>
+        <span class="arsip-meta-note">${escapeHtml(periodeObj.catatan || `Periode ${periodeObj.periode}`)}</span>
+      </div>
+      <div class="arsip-group-label">
+        <i class="fa-solid fa-user-tie text-blue-600"></i>
+        <span>Kepengurusan Inti</span>
+      </div>
+      ${intiHtml}
+      <div class="arsip-group-label">
+        <i class="fa-solid fa-people-group text-blue-600"></i>
+        <span>Anggota Divisi</span>
+      </div>
+      ${anggotaHtml}
+    `;
+
+    arsipContent.classList.remove("is-hidden");
+    arsipCloseBtn?.classList.remove("is-hidden");
+  }
+
+  if (arsipTabsWrap && Array.isArray(data.arsip)) {
+    arsipTabsWrap.innerHTML = data.arsip
+      .map((item) => {
+        const total = (item.inti?.length || 0) + (item.anggota?.length || 0);
+        return `
+          <button type="button" class="arsip-tab" data-periode="${escapeHtml(item.periode)}">
+            <span>Periode ${escapeHtml(item.periode)}</span>
+            <span class="arsip-tab-badge">${total}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    arsipTabsWrap.querySelectorAll(".arsip-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const periode = btn.dataset.periode;
+        if (activeArsipPeriode === periode) {
+          closeArsip();
+          return;
+        }
+
+        const found = data.arsip.find((p) => p.periode === periode);
+        if (!found) return;
+
+        activeArsipPeriode = periode;
+        arsipTabsWrap
+          .querySelectorAll(".arsip-tab")
+          .forEach((b) => b.classList.toggle("active", b === btn));
+        renderArsipDetail(found);
+      });
     });
 
-    if (typeof AOS !== "undefined") {
-      AOS.refresh();
-    }
-  });
-});
+    arsipCloseBtn?.addEventListener("click", closeArsip);
+  }
+
+  // 4. Render Dewan Kehormatan (DKR)
+  const dkrContainer = document.getElementById("dkr-list");
+  if (dkrContainer && Array.isArray(data.dkr)) {
+    dkrContainer.innerHTML = data.dkr
+      .map(
+        (item) => `
+          <div class="card" data-year="${escapeHtml(item.tahun)}">
+            <div class="card-head">${renderCardHead(item, item.tahun)}</div>
+            <div class="card-body">
+              <div class="card-title">
+                <h3>${escapeHtml(item.nama)}</h3>
+                <span>${escapeHtml(item.jabatan || "DKR")}</span>
+              </div>
+              <p>${escapeHtml(item.deskripsi)}</p>
+            </div>
+          </div>
+        `,
+      )
+      .join("");
+  }
+}
 
 // Kegiatan Section
 const initialCardsToShow = 3;

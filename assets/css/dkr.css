@@ -189,6 +189,16 @@
     border-radius: 10px;
   }
 
+  .dkr .avatar-fallback-circle {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .dkr .avatar-fallback-tag {
+    display: none;
+  }
+
   .dkr .card .card-body h3 {
     font-size: 15.5px;
   }

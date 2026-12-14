@@ -81,7 +81,7 @@
                     <div class="hero-inner" data-aos="fade-up" data-aos-duration="850">
                         <div class="hero-eyebrow">
                             <span class="hero-pulse-dot" aria-hidden="true"></span>
-                            <span>Komisariat Universitas Metamedia • Periode 2025/2026</span>
+                            <span>Komisariat Universitas Metamedia • Periode 2026/2027</span>
                         </div>
                         <h1 class="hero-title">
                             Relawan TIK Komisariat<br>
@@ -167,9 +167,9 @@
                             </span>
                             <div>
                                 <div class="impact-value">
-                                    <span class="stat-counter" data-target="14" data-suffix="">14</span> Pengurus
+                                    <span class="stat-counter" id="aktif-pengurus-count" data-target="14" data-suffix="">14</span> Pengurus
                                 </div>
-                                <div class="impact-name">Periode 2025/2026</div>
+                                <div class="impact-name">Periode 2026/2027</div>
                                 <div class="impact-label">Kepengurusan inti &amp; anggota divisi aktif</div>
                             </div>
                         </div>
@@ -474,220 +474,61 @@
                     <div class="section-header" data-aos="fade-up">
                         <span class="section-badge">
                             <i class="fa-solid fa-user-tie"></i>
-                            <span>Periode 2025/2026</span>
+                            <span>Periode 2026/2027 • Aktif</span>
                         </span>
                         <div>
                             <h2 class="section-title">Kepengurusan Inti</h2>
                         </div>
                         <p class="section-subtitle">
-                            Jajaran pengurus inti yang memimpin koordinasi dan arah strategis Relawan TIK Universitas Metamedia.
+                            Jajaran pengurus inti periode 2026/2027 yang memimpin koordinasi dan arah strategis Relawan TIK Universitas Metamedia.
                         </p>
                     </div>
-                    <div class="card-list inti-grid">
-                    <div class="card" data-aos="fade-up">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/kepengurusan-inti/rehan.webp"
-                                alt="anggota">
+                    <div class="card-list inti-grid" id="inti-aktif-list"></div>
+
+                    <div class="section-header mt-20" data-aos="fade-up">
+                        <span class="section-badge">
+                            <i class="fa-solid fa-people-group"></i>
+                            <span>Tim Pelaksana 2026/2027</span>
+                        </span>
+                        <div>
+                            <h2 class="section-title">Anggota Divisi</h2>
                         </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Risky Rehannanda</h3><span>Ketua</span>
+                        <p class="section-subtitle">
+                            Pilih divisi untuk melihat koordinator dan anggota yang bertugas di masing-masing bidang.
+                        </p>
+                    </div>
+                    <div class="anggota-filters" id="anggota-aktif-filters" role="tablist" aria-label="Filter anggota berdasarkan divisi" data-aos="fade-up">
+                        <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+                        <button type="button" class="filter-tab" data-filter="internal">Internal</button>
+                        <button type="button" class="filter-tab" data-filter="humas">Humas</button>
+                        <button type="button" class="filter-tab" data-filter="litbang">Litbang</button>
+                        <button type="button" class="filter-tab" data-filter="tot">TOT</button>
+                        <button type="button" class="filter-tab" data-filter="infokom">Infokom</button>
+                    </div>
+                    <div class="card-list" id="anggota-divisi-list"></div>
+
+                    <!-- Arsip Kepengurusan Sebelumnya -->
+                    <div class="arsip-panel" id="arsip-kepengurusan" data-aos="fade-up">
+                        <div class="arsip-header">
+                            <div class="arsip-title-group">
+                                <span class="arsip-icon-box">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                </span>
+                                <div>
+                                    <h3>Arsip Kepengurusan Sebelumnya</h3>
+                                    <p>Pilih tahun periode di bawah ini untuk melihat jajaran pengurus periode terdahulu (2021/2022 – 2025/2026).</p>
+                                </div>
                             </div>
-                            <p>Ketua Relawan TIK Universitas Metamedia periode
-                                2025/2026</p>
+                            <button type="button" id="arsip-close-btn" class="arsip-close-btn is-hidden">
+                                <i class="fa-solid fa-chevron-up text-xs"></i>
+                                <span>Tutup Arsip</span>
+                            </button>
                         </div>
+
+                        <div class="arsip-tabs-wrap" id="arsip-periode-tabs" role="tablist" aria-label="Pilih periode arsip kepengurusan"></div>
+
+                        <div class="arsip-content is-hidden" id="arsip-content" aria-live="polite"></div>
                     </div>
-                    <div class="card" data-aos="fade-up">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/kepengurusan-inti/nandito.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Nandito</h3><span>Wakil Ketua</span>
-                            </div>
-                            <p>Wakil Ketua Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/kepengurusan-inti/zahra.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Azzahra Dinardi</h3><span>Sekretaris</span>
-                            </div>
-                            <p>Sekretaris Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/kepengurusan-inti/hani.webp"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Hanifa Aprilia</h3><span>Bendahara</span>
-                            </div>
-                            <p>Bendahara Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="section-header mt-20" data-aos="fade-up">
-                    <span class="section-badge">
-                        <i class="fa-solid fa-people-group"></i>
-                        <span>Tim Pelaksana</span>
-                    </span>
-                    <div>
-                        <h2 class="section-title">Anggota Divisi</h2>
-                    </div>
-                    <p class="section-subtitle">
-                        Pilih divisi untuk melihat koordinator dan anggota yang bertugas di masing-masing bidang.
-                    </p>
-                </div>
-                <div class="anggota-filters" role="tablist" aria-label="Filter anggota berdasarkan divisi" data-aos="fade-up">
-                    <button type="button" class="filter-tab active" data-filter="all">Semua (10)</button>
-                    <button type="button" class="filter-tab" data-filter="internal">Internal</button>
-                    <button type="button" class="filter-tab" data-filter="humas">Humas</button>
-                    <button type="button" class="filter-tab" data-filter="litbang">Litbang</button>
-                    <button type="button" class="filter-tab" data-filter="tot">TOT</button>
-                    <button type="button" class="filter-tab" data-filter="infokom">Infokom</button>
-                </div>
-                <div class="card-list" id="anggota-divisi-list">
-                    <div class="card" data-aos="fade-up" data-divisi="internal">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/citra.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Husnul Citra Nabila</h3><span>Kordiv
-                                    Internal</span>
-                            </div>
-                            <p>Koordinator Divisi Internal Relawan TIK
-                                Universitas Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="internal">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/aurel.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Aurel Amanda Putri</h3><span>Internal</span>
-                            </div>
-                            <p>Divisi Internal Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="humas">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/bila.webp"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Salsabila</h3><span>Kordiv Humas</span>
-                            </div>
-                            <p>Koordinator Divisi Humas Relawan TIK Universitas
-                                Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="humas">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/valva.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Valva Adha Pratama</h3><span>Humas</span>
-                            </div>
-                            <p>Divisi Humas Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="litbang">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/farid.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Mohd Farid Musrizal</h3><span>Kordiv
-                                    Litbang</span>
-                            </div>
-                            <p>Koordinator Divisi Litbang Relawan TIK
-                                Universitas Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="litbang">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/rian.webp"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Maryansyah</h3><span>Litbang</span>
-                            </div>
-                            <p>Divisi Litbang Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="tot">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/ega.webp"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Muhammad Ega Dermawan</h3><span>Kordiv
-                                    Training Of Trainer</span>
-                            </div>
-                            <p>Koordinator Divisi Training Of Trainer Relawan TIK
-                                Universitas Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="tot">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/faldo.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>M. Rifaldo Saputra</h3><span>Training Of
-                                    Trainer</span>
-                            </div>
-                            <p>Divisi Training Of Trainer Relawan TIK
-                                Universitas Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="infokom">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/faraz.jpg"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Hafizah Faraz</h3><span>Kordiv
-                                    Infokom</span>
-                            </div>
-                            <p>Koordinator Divisi Infokom Relawan TIK
-                                Universitas Metamedia periode 2025/2026</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-divisi="infokom">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/anggota-divisi/difa.webp"
-                                alt="anggota"></div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Mutiara Mai Difa</h3><span>Infokom</span>
-                            </div>
-                            <p>Divisi Infokom Relawan TIK Universitas Metamedia
-                                periode 2025/2026</p>
-                        </div>
-                    </div>
-                </div>
                 </div>
             </section><!-- End Anggota --><!-- Start DKR -->
             <section id="dkr" class="dkr">
@@ -712,47 +553,7 @@
                         dipilih melalui Musyawarah Besar.
                     </p>
                 </div>
-                <div class="card-list">
-                    <div class="card" data-aos="fade-up" data-year="2026">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/dkr/ryankurniawan.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Ryan Kurniawan</h3><span>DKR</span>
-                            </div>
-                            <p>Ketua Relawan TIK Universitas Metamedia Periode
-                                2024 - 2025</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-year="2024">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/dkr/hamdiputra.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Hamdi Putra</h3><span>DKR</span>
-                            </div>
-                            <p>Ketua Relawan TIK Universitas Metamedia Periode
-                                2023 - 2024</p>
-                        </div>
-                    </div>
-                    <div class="card" data-aos="fade-up" data-year="2022">
-                        <div class="card-head"><img loading="lazy" decoding="async"
-                                src="./assets/img/dkr/rianfirmansyah.webp"
-                                alt="anggota">
-                        </div>
-                        <div class="card-body">
-                            <div class="card-title">
-                                <h3>Rian Firmansyah</h3><span>DKR</span>
-                            </div>
-                            <p>Wakil Ketua Relawan TIK Universitas Metamedia
-                                Periode 2021 - 2022</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="card-list" id="dkr-list"></div>
             </section><!-- End DKR --><!-- Start Kegiatan -->
             <section id="kegiatan" class="kegiatan">
                 <div class="section-header" data-aos="fade-up">
@@ -1210,6 +1011,7 @@
         </button>
         <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
         <script>AOS.init({ once: true, duration: 500, offset: 30, easing: "ease-out-cubic" })</script>
+        <script src="./assets/js/pengurus-data.js"></script>
         <script src="./assets/js/script.js"></script>
     </body>
 
