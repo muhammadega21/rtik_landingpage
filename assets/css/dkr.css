@@ -157,42 +157,46 @@
 }
 
 @media (max-width: 680px) {
-  .dkr .card {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 12px;
-    padding: 14px;
-  }
-
   .dkr .card-list {
-    padding-left: 52px;
+    padding-left: 0;
+    gap: 14px;
   }
 
-  .dkr .card-list::before {
-    left: 34px;
-  }
-
+  .dkr .card-list::before,
   .dkr .card::before {
-    left: -24px;
-    width: 11px;
-    height: 11px;
+    display: none;
+  }
+
+  .dkr .card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .dkr .card:hover {
+    transform: none;
   }
 
   .dkr .card::after {
-    right: calc(100% + 22px);
-    font-size: 10px;
-    padding: 2px 6px;
+    top: 14px;
+    right: 14px;
+    left: auto;
+    transform: none;
+    font-size: 11px;
+    padding: 3px 9px;
   }
 
   .dkr .card .card-head {
-    width: 76px;
-    height: 98px;
-    border-radius: 10px;
+    width: 88px;
+    height: 106px;
+    border-radius: 12px;
   }
 
   .dkr .avatar-fallback-circle {
-    width: 44px;
-    height: 44px;
-    font-size: 15px;
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
   }
 
   .dkr .avatar-fallback-tag {
@@ -200,11 +204,12 @@
   }
 
   .dkr .card .card-body h3 {
-    font-size: 15.5px;
+    font-size: 16px;
+    padding-right: 48px;
   }
 
   .dkr .card .card-body p {
-    font-size: 12px;
-    padding: 6px 10px;
+    font-size: 12.5px;
+    padding: 7px 10px;
   }
 }

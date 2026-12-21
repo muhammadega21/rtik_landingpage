@@ -8,14 +8,14 @@
 }
 
 #divisi .card {
-  flex: 1 1 330px;
+  flex: 1 1 300px;
   max-width: 384px;
   display: flex;
   flex-direction: column;
   text-align: left;
   background: #ffffff;
   border-radius: 20px;
-  padding: 28px;
+  padding: clamp(22px, 3vw, 28px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   position: relative;
@@ -93,4 +93,15 @@
 #divisi .read-more:hover {
   background: #2563eb;
   color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .divisi-grid {
+    gap: 16px;
+  }
+
+  #divisi .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
 }

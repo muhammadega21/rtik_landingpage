@@ -487,6 +487,50 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// Video Showcase Profil RTIK
+function initAboutVideoShowcase() {
+  const video = document.getElementById("rtik-profile-video");
+  const stage = document.getElementById("rtik-video-stage");
+  const overlay = document.getElementById("rtik-video-overlay");
+  const toggleBtn = document.getElementById("rtik-video-toggle-btn");
+
+  if (!video || !stage) return;
+
+  function syncState() {
+    const isPlaying = !video.paused && !video.ended;
+    stage.classList.toggle("is-playing", isPlaying);
+
+    if (toggleBtn) {
+      toggleBtn.innerHTML = isPlaying
+        ? '<i class="fa-solid fa-pause"></i><span>Jeda Video</span>'
+        : '<i class="fa-solid fa-play"></i><span>Tonton Video Sekarang</span>';
+    }
+  }
+
+  function togglePlay() {
+    if (video.paused || video.ended) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  overlay?.addEventListener("click", () => {
+    video.play().catch(() => {});
+  });
+
+  toggleBtn?.addEventListener("click", togglePlay);
+
+  video.addEventListener("play", syncState);
+  video.addEventListener("pause", syncState);
+  video.addEventListener("ended", () => {
+    stage.classList.remove("is-playing");
+    syncState();
+  });
+}
+
+initAboutVideoShowcase();
+
 // Contact form -> WhatsApp
 const contactForm = document.getElementById("contact-form");
 

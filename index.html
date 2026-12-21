@@ -10,7 +10,7 @@
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
-        <link rel="stylesheet" href="./assets/css/main.css">
+        <link rel="stylesheet" href="./assets/css/main.css?v=20261222">
         <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
         <script
             src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -20,7 +20,7 @@
     </head>
 
     <body>
-        <header data-aos="fade-down" data-aos-duration="800">
+        <header>
             <nav
                 class="h-full max-w-[1280px] mx-auto flex justify-between items-center px-4 sm:px-6 md:px-10">
                 <a href="./index.html" class="brand-link">
@@ -261,6 +261,80 @@
                                         <span>Memberdayakan masyarakat melalui literasi digital dan pelatihan teknologi.</span>
                                     </li>
                                 </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Showcase Profil RTIK -->
+                <div class="about-video-showcase" data-aos="fade-up" data-aos-delay="80">
+                    <div class="about-video-grid">
+                        <div class="video-stage" id="rtik-video-stage">
+                            <div class="video-frame">
+                                <span class="video-status-pill">
+                                    <span class="eq-bars" aria-hidden="true">
+                                        <span></span><span></span><span></span>
+                                    </span>
+                                    <span>Animasi Profil RTIK</span>
+                                </span>
+
+                                <video id="rtik-profile-video"
+                                    preload="metadata"
+                                    playsinline
+                                    controls>
+                                    <source src="./assets/video/animasi-rtik.mp4" type="video/mp4">
+                                    Browser Anda tidak mendukung pemutar video HTML5.
+                                </video>
+
+                                <button type="button"
+                                    class="video-cover-overlay"
+                                    id="rtik-video-overlay"
+                                    aria-label="Putar Video Animasi Profil Relawan TIK">
+                                    <span class="video-play-btn">
+                                        <i class="fa-solid fa-play"></i>
+                                    </span>
+                                    <span class="video-cover-caption">
+                                        <i class="fa-solid fa-film text-sky-300"></i>
+                                        <span>Putar Video Profil • 00:50 HD</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="about-video-copy">
+                            <span class="video-eyebrow">
+                                <i class="fa-solid fa-clapperboard"></i>
+                                <span>Video Animasi Profil</span>
+                            </span>
+                            <h3>
+                                Mengenal Lebih Dekat <span class="video-title-accent">Relawan TIK Metamedia</span>
+                            </h3>
+                            <p>
+                                Saksikan cuplikan animasi singkat yang merangkum semangat, peran, serta kontribusi Relawan TIK Komisariat Universitas Metamedia dalam menggerakkan literasi digital di lingkungan kampus dan masyarakat.
+                            </p>
+                            <ul class="video-highlights">
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Pengenalan jati diri, visi misi, dan gerakan kolaborasi mahasiswa TIK.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Gambaran program edukasi teknologi, pelatihan, serta pengabdian masyarakat.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Ajakan terbuka bagi mahasiswa Universitas Metamedia untuk ikut berkarya bersama.</span>
+                                </li>
+                            </ul>
+                            <div class="video-action-row">
+                                <button type="button" class="video-cta-btn" id="rtik-video-toggle-btn">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>Tonton Video Sekarang</span>
+                                </button>
+                                <span class="video-meta-badge">
+                                    <i class="fa-regular fa-clock text-sky-300"></i>
+                                    <span>Durasi 50 Detik • Full HD</span>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -1010,9 +1084,9 @@
             <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
         </button>
         <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-        <script>AOS.init({ once: true, duration: 500, offset: 30, easing: "ease-out-cubic" })</script>
-        <script src="./assets/js/pengurus-data.js"></script>
-        <script src="./assets/js/script.js"></script>
+        <script>AOS.init({ once: true, duration: 420, offset: 20, easing: "ease-out-cubic" })</script>
+        <script src="./assets/js/pengurus-data.js?v=20261222"></script>
+        <script src="./assets/js/script.js?v=20261222"></script>
     </body>
 
 </html>

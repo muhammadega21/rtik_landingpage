@@ -12,7 +12,7 @@
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
-        <link rel="stylesheet" href="./assets/css/main.css">
+        <link rel="stylesheet" href="./assets/css/main.css?v=20261221">
         <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
 
         <script
@@ -23,7 +23,7 @@
     </head>
 
     <body class="gallery-page">
-        <header data-aos="fade-down" data-aos-duration="800">
+        <header>
             <nav
                 class="h-full max-w-[1280px] mx-auto flex justify-between items-center px-4 sm:px-6 md:px-10">
                 <a href="./index.html" class="brand-link" aria-label="Beranda">
@@ -327,11 +327,12 @@
         <script>
             AOS.init({
                 once: true,
-                duration: 500,
-                offset: 30
+                duration: 420,
+                offset: 20,
+                easing: "ease-out-cubic"
             });
         </script>
-        <script src="./assets/js/gallery.js"></script>
+        <script src="./assets/js/gallery.js?v=20261221"></script>
     </body>
 
 </html>

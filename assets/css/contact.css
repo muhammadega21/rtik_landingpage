@@ -85,6 +85,7 @@
   color: #475569;
   margin: 0;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .contact-info-item a:hover {

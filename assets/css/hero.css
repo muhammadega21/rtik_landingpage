@@ -511,17 +511,18 @@ header {
   }
 
   .impact-band {
-    padding: 20px 14px 4px;
+    padding: 24px 16px 8px;
     margin-top: 0;
     background: #ffffff;
   }
 
   .impact-shell {
-    padding: 12px;
+    padding: 14px;
     border-radius: 20px;
   }
 
   .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -533,8 +534,8 @@ header {
   }
 
   .impact-icon {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     font-size: 14px;
   }
@@ -548,6 +549,19 @@ header {
   }
 
   .impact-label {
-    font-size: 11px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 440px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
   }
 }
