@@ -199,8 +199,15 @@
     font-size: 16px;
   }
 
-  .dkr .avatar-fallback-tag {
+  .dkr .avatar-fallback-tag,
+  .dkr .avatar-fallback-sub {
     display: none;
+  }
+
+  .dkr .avatar-q-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
   }
 
   .dkr .card .card-body h3 {

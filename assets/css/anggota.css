@@ -154,26 +154,58 @@
 .avatar-fallback-circle {
   position: relative;
   z-index: 1;
-  width: 82px;
-  height: 82px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.14);
-  border: 2px solid rgba(255, 255, 255, 0.38);
-  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.3);
+  background: rgba(255, 255, 255, 0.13);
+  border: 2px dashed rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 12px 28px rgba(2, 6, 23, 0.35),
+    inset 0 0 18px rgba(56, 189, 248, 0.18);
   color: #ffffff;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.anggota .card:hover .avatar-fallback-circle {
+  transform: scale(1.06);
+  border-color: rgba(255, 255, 255, 0.8);
 }
 
 .avatar-fallback-circle svg {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  opacity: 0.92;
+}
+
+.avatar-q-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.4);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
 }
 
 .avatar-fallback-tag {
   position: relative;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -181,8 +213,17 @@
   color: #f8fafc;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.avatar-fallback-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.82);
+  letter-spacing: 0.03em;
 }
 
 .anggota .card .card-body {

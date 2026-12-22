@@ -258,8 +258,10 @@ function renderCardHead(item, fallbackTag) {
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"/>
         </svg>
+        <span class="avatar-q-badge">?</span>
       </div>
       <span class="avatar-fallback-tag">${escapeHtml(tag)}</span>
+      <span class="avatar-fallback-sub">Foto Segera Hadir</span>
     </div>
   `;
 }
