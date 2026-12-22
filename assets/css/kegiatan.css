@@ -6,6 +6,208 @@
   margin: 0 auto;
 }
 
+/* Featured Latest Activity Spotlight */
+.kegiatan-featured {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  box-shadow: 0 22px 50px -16px rgba(37, 99, 235, 0.16);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  text-align: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.kegiatan-featured:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px -16px rgba(37, 99, 235, 0.24);
+}
+
+.kegiatan-featured-media {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.kegiatan-featured-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kegiatan-featured:hover .kegiatan-featured-media img {
+  transform: scale(1.04);
+}
+
+.kegiatan-featured-ribbon {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.kegiatan-featured-body {
+  padding: clamp(24px, 3.2vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kegiatan-featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.kegiatan-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kegiatan-featured-body h3 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.kegiatan-featured-body p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #475569;
+  margin: 0 0 12px;
+}
+
+.kegiatan-featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 22px;
+}
+
+.kegiatan-featured-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kegiatan-featured-tags i {
+  color: #0284c7;
+  font-size: 11px;
+}
+
+.kegiatan-featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.kegiatan-btn-gallery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.kegiatan-btn-gallery:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(37, 99, 235, 0.52);
+  filter: brightness(1.06);
+}
+
+.kegiatan-btn-ig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1d4ed8;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kegiatan-btn-ig:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+@media (max-width: 960px) {
+  .kegiatan-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .kegiatan-featured-media {
+    min-height: 240px;
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kegiatan-featured {
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .kegiatan-featured-actions {
+    flex-direction: column;
+  }
+
+  .kegiatan-btn-gallery,
+  .kegiatan-btn-ig {
+    width: 100%;
+  }
+}
+
 .kegiatan .card {
   background: #ffffff;
   border-radius: 20px;
