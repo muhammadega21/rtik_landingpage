@@ -1,15 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap");
-@import "hero.css?v=20261221";
-@import "anggota.css?v=20261221";
-@import "dkr.css?v=20261221";
-@import "divisi.css?v=20261221";
-@import "kegiatan.css?v=20261221";
-@import "faq.css?v=20261221";
-@import "contact.css?v=20261221";
-@import "daftar.css?v=20261221";
-@import "gallery.css?v=20261221";
-@import "footer.css?v=20261221";
-@import "interactions.css?v=20261221";
+@import "hero.css?v=20261223";
+@import "anggota.css?v=20261223";
+@import "dkr.css?v=20261223";
+@import "divisi.css?v=20261223";
+@import "kegiatan.css?v=20261223";
+@import "faq.css?v=20261223";
+@import "contact.css?v=20261223";
+@import "daftar.css?v=20261223";
+@import "gallery.css?v=20261223";
+@import "footer.css?v=20261223";
+@import "interactions.css?v=20261223";
 
 :root {
   --primary-color: #2563eb;
@@ -388,6 +388,7 @@ section:nth-child(even) {
   height: 100%;
   object-fit: cover;
   background: #020617;
+  pointer-events: none;
 }
 
 .video-status-pill {
@@ -407,11 +408,6 @@ section:nth-child(even) {
   font-weight: 700;
   letter-spacing: 0.03em;
   pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.video-stage.is-playing .video-status-pill {
-  opacity: 0;
 }
 
 .eq-bars {
@@ -460,19 +456,13 @@ section:nth-child(even) {
   gap: 14px;
   padding: 20px;
   background:
-    radial-gradient(circle at center, rgba(37, 99, 235, 0.22), rgba(2, 6, 23, 0.68)),
-    linear-gradient(180deg, rgba(11, 18, 36, 0.25) 0%, rgba(2, 6, 23, 0.72) 100%);
+    radial-gradient(circle at center, rgba(37, 99, 235, 0.2), rgba(2, 6, 23, 0.58)),
+    linear-gradient(180deg, rgba(11, 18, 36, 0.2) 0%, rgba(2, 6, 23, 0.66) 100%);
   border: 0;
   width: 100%;
   cursor: pointer;
   color: #ffffff;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
-}
-
-.video-stage.is-playing .video-cover-overlay {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  transition: background-color 0.3s ease;
 }
 
 .video-play-btn {
@@ -692,5 +682,125 @@ section:nth-child(even) {
   .video-cta-btn,
   .video-meta-badge {
     justify-content: center;
+  }
+}
+
+/* =========================================
+   Half-Screen Theater Video Modal
+   ========================================= */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 18, 36, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.video-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-modal-dialog {
+  width: min(820px, 88vw);
+  border-radius: 22px;
+  padding: 16px;
+  background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  box-shadow: 0 32px 80px -15px rgba(2, 6, 23, 0.9);
+  transform: translateY(16px) scale(0.94);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-modal.show .video-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.video-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 12px;
+}
+
+.video-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.video-modal-title i {
+  color: #38bdf8;
+}
+
+.video-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.video-modal-close:hover {
+  background: rgba(239, 68, 68, 0.85);
+  transform: scale(1.06);
+}
+
+.video-modal-player {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-modal-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #020617;
+}
+
+body.video-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .video-modal {
+    padding: 14px;
+  }
+
+  .video-modal-dialog {
+    width: 94vw;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .video-modal-title {
+    font-size: 13px;
   }
 }

@@ -487,45 +487,45 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Video Showcase Profil RTIK
+// Video Showcase Modal (Half-Screen Theater)
 function initAboutVideoShowcase() {
-  const video = document.getElementById("rtik-profile-video");
-  const stage = document.getElementById("rtik-video-stage");
-  const overlay = document.getElementById("rtik-video-overlay");
-  const toggleBtn = document.getElementById("rtik-video-toggle-btn");
+  const modal = document.getElementById("rtik-video-modal");
+  const modalVideo = document.getElementById("rtik-modal-video");
+  const openTrigger = document.getElementById("rtik-video-open");
+  const ctaTrigger = document.getElementById("rtik-video-cta");
+  const closeBtn = document.getElementById("rtik-video-close");
 
-  if (!video || !stage) return;
+  if (!modal || !modalVideo) return;
 
-  function syncState() {
-    const isPlaying = !video.paused && !video.ended;
-    stage.classList.toggle("is-playing", isPlaying);
-
-    if (toggleBtn) {
-      toggleBtn.innerHTML = isPlaying
-        ? '<i class="fa-solid fa-pause"></i><span>Jeda Video</span>'
-        : '<i class="fa-solid fa-play"></i><span>Tonton Video Sekarang</span>';
-    }
+  function openVideoModal() {
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("video-modal-open");
+    modalVideo.currentTime = 0;
+    modalVideo.play().catch(() => {});
   }
 
-  function togglePlay() {
-    if (video.paused || video.ended) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
+  function closeVideoModal() {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("video-modal-open");
+    modalVideo.pause();
   }
 
-  overlay?.addEventListener("click", () => {
-    video.play().catch(() => {});
+  openTrigger?.addEventListener("click", openVideoModal);
+  ctaTrigger?.addEventListener("click", openVideoModal);
+  closeBtn?.addEventListener("click", closeVideoModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeVideoModal();
+    }
   });
 
-  toggleBtn?.addEventListener("click", togglePlay);
-
-  video.addEventListener("play", syncState);
-  video.addEventListener("pause", syncState);
-  video.addEventListener("ended", () => {
-    stage.classList.remove("is-playing");
-    syncState();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("show")) {
+      closeVideoModal();
+    }
   });
 }
 

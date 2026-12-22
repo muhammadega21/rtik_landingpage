@@ -10,7 +10,7 @@
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
-        <link rel="stylesheet" href="./assets/css/main.css?v=20261222">
+        <link rel="stylesheet" href="./assets/css/main.css?v=20261223">
         <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
         <script
             src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -275,27 +275,26 @@
                                     <span class="eq-bars" aria-hidden="true">
                                         <span></span><span></span><span></span>
                                     </span>
-                                    <span>Animasi Profil RTIK</span>
+                                    <span>Video Profil</span>
                                 </span>
 
-                                <video id="rtik-profile-video"
+                                <video id="rtik-preview-video"
                                     preload="metadata"
                                     playsinline
-                                    controls>
-                                    <source src="./assets/video/animasi-rtik.mp4" type="video/mp4">
-                                    Browser Anda tidak mendukung pemutar video HTML5.
+                                    muted>
+                                    <source src="./assets/video/animasi-rtik-musik.mp4#t=1.2" type="video/mp4">
                                 </video>
 
                                 <button type="button"
                                     class="video-cover-overlay"
-                                    id="rtik-video-overlay"
-                                    aria-label="Putar Video Animasi Profil Relawan TIK">
+                                    id="rtik-video-open"
+                                    aria-label="Putar Video Terbentuknya RTIK Komisariat Universitas Metamedia">
                                     <span class="video-play-btn">
                                         <i class="fa-solid fa-play"></i>
                                     </span>
                                     <span class="video-cover-caption">
-                                        <i class="fa-solid fa-film text-sky-300"></i>
-                                        <span>Putar Video Profil • 00:50 HD</span>
+                                        <i class="fa-solid fa-expand text-sky-300"></i>
+                                        <span>Putar Video • 00:50</span>
                                     </span>
                                 </button>
                             </div>
@@ -304,36 +303,22 @@
                         <div class="about-video-copy">
                             <span class="video-eyebrow">
                                 <i class="fa-solid fa-clapperboard"></i>
-                                <span>Video Animasi Profil</span>
+                                <span>Video Profil</span>
                             </span>
                             <h3>
-                                Mengenal Lebih Dekat <span class="video-title-accent">Relawan TIK Metamedia</span>
+                                Terbentuknya <span class="video-title-accent">RTIK Komisariat Universitas Metamedia</span>
                             </h3>
                             <p>
-                                Saksikan cuplikan animasi singkat yang merangkum semangat, peran, serta kontribusi Relawan TIK Komisariat Universitas Metamedia dalam menggerakkan literasi digital di lingkungan kampus dan masyarakat.
+                                Cuplikan singkat perjalanan berdirinya Relawan TIK Komisariat Universitas Metamedia.
                             </p>
-                            <ul class="video-highlights">
-                                <li>
-                                    <i class="fa-solid fa-circle-check"></i>
-                                    <span>Pengenalan jati diri, visi misi, dan gerakan kolaborasi mahasiswa TIK.</span>
-                                </li>
-                                <li>
-                                    <i class="fa-solid fa-circle-check"></i>
-                                    <span>Gambaran program edukasi teknologi, pelatihan, serta pengabdian masyarakat.</span>
-                                </li>
-                                <li>
-                                    <i class="fa-solid fa-circle-check"></i>
-                                    <span>Ajakan terbuka bagi mahasiswa Universitas Metamedia untuk ikut berkarya bersama.</span>
-                                </li>
-                            </ul>
                             <div class="video-action-row">
-                                <button type="button" class="video-cta-btn" id="rtik-video-toggle-btn">
+                                <button type="button" class="video-cta-btn" id="rtik-video-cta">
                                     <i class="fa-solid fa-play"></i>
-                                    <span>Tonton Video Sekarang</span>
+                                    <span>Tonton Video</span>
                                 </button>
                                 <span class="video-meta-badge">
                                     <i class="fa-regular fa-clock text-sky-300"></i>
-                                    <span>Durasi 50 Detik • Full HD</span>
+                                    <span>00:50 • Full HD</span>
                                 </span>
                             </div>
                         </div>
@@ -1079,14 +1064,37 @@
                 </div>
             </footer><!-- End Footer -->
         </main>
+        <!-- Modal Pemutar Video -->
+        <div class="video-modal" id="rtik-video-modal" aria-hidden="true">
+            <div class="video-modal-dialog" role="dialog" aria-modal="true"
+                aria-label="Video Terbentuknya RTIK Komisariat Universitas Metamedia">
+                <div class="video-modal-head">
+                    <div class="video-modal-title">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span>Terbentuknya RTIK Komisariat Universitas Metamedia</span>
+                    </div>
+                    <button type="button" class="video-modal-close" id="rtik-video-close"
+                        aria-label="Tutup video">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="video-modal-player">
+                    <video id="rtik-modal-video" preload="none" playsinline controls>
+                        <source src="./assets/video/animasi-rtik-musik.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutar video HTML5.
+                    </video>
+                </div>
+            </div>
+        </div>
+
         <button type="button" id="scroll-to-top" class="scroll-to-top"
             aria-label="Kembali ke atas" aria-hidden="true">
             <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
         </button>
         <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
         <script>AOS.init({ once: true, duration: 420, offset: 20, easing: "ease-out-cubic" })</script>
-        <script src="./assets/js/pengurus-data.js?v=20261222"></script>
-        <script src="./assets/js/script.js?v=20261222"></script>
+        <script src="./assets/js/pengurus-data.js?v=20261223"></script>
+        <script src="./assets/js/script.js?v=20261223"></script>
     </body>
 
 </html>
